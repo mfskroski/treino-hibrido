@@ -5462,7 +5462,7 @@ const KoreWorkoutMenu = (() => {
     document.addEventListener('pointerdown',event=>{if(current&&!menu.contains(event.target)&&!current.trigger.contains(event.target))close({restoreFocus:false});});
     document.addEventListener('focusin',event=>{if(current&&!menu.contains(event.target)&&!current.trigger.contains(event.target))close({restoreFocus:false});});
     document.addEventListener('keydown',event=>{
-      const trigger=event.target.closest('[data-execution-options-toggle],[data-post-options]');
+      const trigger=event.target.closest('[data-execution-options-toggle]');
       if(trigger&&['ArrowDown','ArrowUp'].includes(event.key)){event.preventDefault();if(current?.trigger!==trigger)trigger.click();if(current)focusItem(event.key==='ArrowUp'?-1:0);return;}
       if(!current)return;
       if(event.key==='Escape'){event.preventDefault();event.stopPropagation();close();return;}
@@ -7667,7 +7667,7 @@ if(KorePersistence.preview&&!KoreStorage.getItem(STORAGE_KEY)){
       function renderPostWorkout() {
         const session=store.sessions[viewingRecord],summary=TrainingSummary.build(session);if(!summary)return;
         const strength=summary.kind==='strength',date=`${D.weekdays[(new Date(summary.date+'T12:00:00').getDay()+6)%7]} · ${displayDate(summary.date,true)}`,map=KoreMuscleSummary.render(session,store.profile);
-        $('post-workout').innerHTML=`<div class="post-toolbar"><button type="button" class="icon-button back-button" data-post-back aria-label="${esc('Voltar para '+navigationTitle(postWorkoutTarget()))}">${icon('chevron').replace('class="icon"','class="icon arrow-left"')}</button><button type="button" class="icon-button" data-post-options aria-label="Opções do treino" aria-haspopup="menu" aria-expanded="false" aria-controls="workout-options-menu">${icon('menu')}</button></div>
+        $('post-workout').innerHTML=`<div class="post-toolbar"><button type="button" class="icon-button back-button" data-post-back aria-label="${esc('Voltar para '+navigationTitle(postWorkoutTarget()))}">${icon('chevron').replace('class="icon"','class="icon arrow-left"')}</button><button type="button" class="icon-button danger secondary" data-delete-record="${esc(session.key)}" aria-label="Excluir registro do treino" aria-haspopup="dialog" aria-controls="confirm-dialog">${icon('trash')}</button></div>
           <div class="post-stage">${map||`<div class="workout-activity-visual" aria-hidden="true">${icon(strength?'dumbbell':session.runMode==='treadmill'?'treadmill':'route')}</div>`}</div>
           <section class="post-panel" data-post-panel data-expanded="false" aria-label="Resumo do treino">
           <button type="button" class="execution-series-toggle post-panel-toggle" data-post-toggle aria-expanded="false" aria-controls="post-complementary" aria-label="Expandir detalhes do treino"><span class="execution-panel-handle" aria-hidden="true"></span></button>
@@ -7703,13 +7703,6 @@ if(KorePersistence.preview&&!KoreStorage.getItem(STORAGE_KEY)){
       $('post-workout').addEventListener('click',e=>{
         const button = e.target.closest('button'); if (!button) return;
         if (button.hasAttribute('data-post-back')) returnFromPostWorkout();
-        else if(button.hasAttribute('data-post-options')) {
-          const recordKey=viewingRecord;
-          KoreWorkoutMenu.open(button,[{value:'delete',label:'Excluir registro',icon:'trash',destructive:true}],()=>{
-            if(appView!=='postworkout'||viewingRecord!==recordKey||!store.sessions[recordKey]?.done)return;
-            requestDeleteRecord(recordKey);
-          },{icon});
-        }
         else if (button.dataset.deleteRecord) requestDeleteRecord(button.dataset.deleteRecord);
       });
 
@@ -10969,7 +10962,7 @@ if(window.__KORE_DEMO_SCREEN==='training'){document.querySelector('[data-resume-
 if(window.__KORE_EXECUTION_EXAMPLE?.timedMinimized){document.querySelector('[data-exercise-timer]')?.click();document.getElementById('rest-minimize')?.click();}
 if(window.__KORE_EXECUTION_EXAMPLE?.minimized)document.getElementById('rest-minimize')?.click();
 if(window.__KORE_EXECUTION_EXAMPLE?.paused){document.querySelector('[data-execution-options-toggle]')?.click();[...document.querySelectorAll('#workout-options-menu [data-workout-action]')].find(button=>button.textContent==='Pausar treino')?.click();}
-if(window.__KORE_EXECUTION_EXAMPLE?.menu)document.querySelector('[data-execution-options-toggle],[data-post-options]')?.click();
+if(window.__KORE_EXECUTION_EXAMPLE?.menu)document.querySelector('[data-execution-options-toggle]')?.click();
 if(window.__KORE_DEMO_SCREEN==='finish'){document.querySelector('[data-resume-workout]')?.click();document.getElementById('finish-workout')?.click();}
 if(window.__KORE_DEMO_SCREEN==='notification'){document.querySelector('[data-resume-workout]')?.click();if(window.__KORE_EXECUTION_EXAMPLE?.paused){document.querySelector('[data-execution-options-toggle]')?.click();[...document.querySelectorAll('#workout-options-menu [data-workout-action]')].find(button=>button.textContent==='Pausar treino')?.click();}document.querySelector('[data-session-back]')?.click();document.getElementById('nav-profile').click();}
 if(window.__KORE_DEMO_SCREEN==='editor'){document.getElementById('editor-open').click();document.querySelector('[data-manage-workout="forca-a"]').click();}
