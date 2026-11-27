@@ -1714,7 +1714,7 @@
     .week-panel { border:1px solid var(--line); border-radius:20px; margin:8px 0 24px; padding:16px 12px 10px; }
     .weekly-overview { display:grid; gap:14px; padding:0 4px 16px; }
     .weekly-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; }
-    .weekly-heading>div>strong { display:block; font-size:16px; font-weight:600; }
+    .weekly-heading h2 { margin:0; }
     .weekly-range { display:block; margin-top:3px; font-size:12px; color:var(--muted); }
     .weekly-count { text-align:right; flex:none; }
     .weekly-count>strong { display:block; font-size:27px; line-height:1.2; font-weight:600; font-variant-numeric:tabular-nums; }
@@ -2673,7 +2673,7 @@ body[data-view=progress] .header h1,.summary-heading h2,.post-heading h2{font-fa
 .today-card .button .icon{width:21px;height:21px}
 .week-nav .day>span:first-child{font-family:var(--font-ui);font-size:10px;font-weight:400;letter-spacing:normal;text-transform:none}
 .week-nav .day .day-number{font-family:var(--font-ui);font-size:16px;font-weight:450;letter-spacing:-.025em}
-.weekly-heading>div>strong,.set-section-heading h3,.evo-card-heading>div>p,.calendar-weekday{font-family:var(--font-ui);font-size:10px;font-weight:400;letter-spacing:normal;text-transform:none}
+.set-section-heading h3,.evo-card-heading>div>p,.calendar-weekday{font-family:var(--font-ui);font-size:10px;font-weight:400;letter-spacing:normal;text-transform:none}
 .kore-label .numeric,.context-label .numeric{font-family:var(--font-ui);text-transform:none;letter-spacing:0}
 .session-controls::before{font-size:10px;margin-bottom:12px}.session-controls .focus-dot{border-radius:0}
 /* A moving surface, with the same rhythm as the evolution control. */
@@ -2721,7 +2721,7 @@ body[data-view=progress] .header h1,.summary-heading h2,.post-heading h2{font-fa
 .toast[data-tone=success]{--toast-accent:var(--success)}.toast[data-tone=error]{--toast-accent:var(--error)}.toast[data-tone=info]{--toast-accent:var(--muted)}
 .toast>.icon{flex:none;width:20px;height:20px;color:var(--toast-accent)}.toast-dismiss{color:var(--muted);border-radius:var(--radius-control)}
 .form-error,.storage-alert,.media-square [data-media-status]{border-radius:var(--radius-control)}
-.weekly-heading>div>strong,.set-section-heading>strong{font-family:var(--font-ui);text-transform:none}
+.set-section-heading>strong{font-family:var(--font-ui);text-transform:none}
 @media(max-width:350px){.today-photo{height:114px}.today-card-content{padding:14px}.today-card h2{font-size:22px}.today-card .today-detail{font-size:9px}.managed-workout-main small{font-size:9px}.managed-workout-main strong{font-size:14px}.managed-workout-main{gap:8px}.header h1{font-size:26px}}
 /* Matched action frames and breathing room above the floating navigation. */
 .managed-workout>.icon-button.managed-delete{border:1px solid var(--danger-line);background:var(--bg);color:var(--danger);border-radius:var(--radius-control)}
@@ -3330,18 +3330,18 @@ html:has(body.sorting-exercises){scroll-behavior:auto}
   border-radius: var(--radius-control);
 }
 #resume-active-workout { color: var(--activity-ink); gap: 12px; }
-/* Three rows with 6px separation and clear elevation; 98px including outline. */
+/* Keep the activity rows centered and allow the banner to grow with the text. */
 .active-workout-content,
 #resume-active-workout {
   box-sizing:border-box; display:flex; align-items:center; width:100%;
-  height:var(--activity-notice-height); min-height:var(--activity-notice-height);
+  height:auto; min-height:var(--activity-notice-height);
   padding:12px 16px; border:0; border-radius:inherit; background:transparent;
   color:var(--activity-ink); text-align:left;
 }
 @media(hover:hover) { #resume-active-workout:hover:where(:not(:disabled)) { background:var(--activity-hover); } }
 #resume-active-workout:active:not(:disabled) { background:var(--activity-hover); }
 .active-workout-copy { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,42%); flex:1; min-width:0; width:100%; gap:6px 12px; }
-.active-workout-header { grid-column:1 / -1; display:flex; align-items:center; justify-content:space-between; width:100%; height:18px; }
+.active-workout-header { grid-column:1 / -1; display:flex; align-items:center; justify-content:space-between; width:100%; min-height:18px; height:auto; }
 .active-workout-status { display:inline-flex; align-items:center; gap:5px; font:400 11px/14px var(--font-ui); letter-spacing:normal; text-transform:none; white-space:nowrap; padding:2px 6px; background:var(--activity-status-bg); color:var(--activity-status-ink); }
 .active-workout-status::before { content:''; width:3px; height:3px; flex:none; border-radius:50%; background:currentColor; }
 .active-workout-header .kind-badge { margin-left:auto; padding:0; gap:4px; border:0; background:transparent; color:var(--activity-detail-ink); font:400 11px/14px var(--font-ui); }
@@ -3720,9 +3720,8 @@ dialog :is(.session-actions,.picker-actions,.timer-actions)>.button{width:100%;h
 .nav-item::after { content: none; }
 .bottom-nav .nav-item:focus-visible { background: var(--nav-focus-surface); }
 .nav-item:focus-visible::after { content: ''; position: absolute; left: 50%; transform: translateX(-50%); bottom: 1px; width: 20px; height: 2px; background: currentColor; }
-@media (max-width: 300px) {
+@media (max-width: 360px) {
   .bottom-nav { --nav-item-width: 44px; --nav-content-inset: 6px; --nav-icon-label-gap: 6px; gap: 0; max-width: calc(100% - 16px); }
-  .bottom-nav .nav-label { font-size: 11px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .bottom-nav .nav-item, .bottom-nav .nav-content, .bottom-nav .nav-label { transition: none !important; }
@@ -4603,56 +4602,50 @@ body[data-view=progress] #app-title,#evolution-page #evo-exercise-records-title{
 
 /* Borderless square dates with distinct past/future fills and passive, reversible swipes. */
 
-/* Matching home section labels, including the weekday on today's workout. */
- .weekly-heading>div>strong,.today-card-top .context-label{font:400 12px/1.6 var(--font-ui);letter-spacing:normal;text-transform:none;color:var(--ink)}
 :root{--activity-accent:#F1F1F1;}
 
 /* Rounded outlines for controls added after the original icon set. */
 .icon[data-kore-variant="outline"] [stroke-linecap="butt"] { stroke-linecap: round; }
 .icon[data-kore-variant="outline"] [stroke-linejoin="miter"] { stroke-linejoin: round; }
 
-/* Typography and spacing shared by pages, workout cards and controls. */
+/* Shared spacing for the main content. */
 :root {
-  --text-caption: .75rem;
-  --text-label: .875rem;
-  --text-item: 1rem;
-  --text-section: 1.125rem;
-  --text-workout: 1.25rem;
-  --text-title: clamp(1.5rem, 1.3rem + 1vw, 1.75rem);
-  --weight-heading: 700;
-  --weight-label: 600;
-  --section-title-size: var(--text-section);
+  --section-title-size: var(--type-section);
   --card-padding: var(--space-5);
   --section-gap: var(--space-5);
 }
 
-:is(h1,h2,h3,h4,h5,h6,.session-workout-name,.active-workout-title,
-  .workout-row strong,.managed-workout-main strong,.history-session strong,
-  .overview-copy>strong,.library-item-copy>strong,.profile-card-name) {
-  font-weight: var(--weight-heading) !important;
+#home-page {
+  display: grid;
+  gap: var(--section-gap);
+}
+#home {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+}
+#home .today-card, #home-page > :is(.week-panel,.section-card) { margin: 0; }
+#home .today-card-content, #home .today-card:not([data-kind]),
+#home-page > .week-panel { padding: var(--card-padding); }
+.week-nav .day { gap: var(--space-1); padding-inline: 0; }
+#recent-workout-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+#recent-workout-list > li + li { border-top: 1px solid var(--line); }
+#recent-workout-list .history-record {
+  min-height: 72px;
+  padding: var(--space-3) var(--card-padding);
+  border: 0;
+  border-radius: 0;
+}
+#recent-workout-list .history-record:focus-visible { outline-offset: -3px; }
+#recent-workout-empty {
+  padding: var(--card-padding);
+  color: var(--muted);
 }
 
-.header h1, body[data-view=progress] .header h1, #editor-dialog .editor-page-heading h2,
-.today-card h2, .summary-heading h2, .post-panel .post-heading h2 {
-  font-size: var(--text-title);
-  line-height: 1.2;
-}
-
-.section-card-heading :is(h2,h3), #post-workout .post-detail-heading>h3,
-.evo-card-heading h2, #history-date-title, #editor-dialog .editor-section-label h3 {
-  font-size: var(--text-section);
-  line-height: 1.35;
-}
-
-.managed-workout-main strong, .workout-row strong, .session-workout-name,
-.execution-control-panel .current-exercise-copy h2 {
-  font-size: var(--text-workout);
-  line-height: 1.25;
-}
-.history-record .history-session strong, .overview-copy>strong, .library-item-copy>strong {
-  font-size: var(--text-item);
-  line-height: 1.35;
-}
 .managed-day>.managed-day-heading {
   padding: var(--space-2) var(--card-padding);
 }
@@ -4663,32 +4656,6 @@ body[data-view=progress] #app-title,#evolution-page #evo-exercise-records-title{
 }
 .managed-day .managed-workout-main { padding-block: var(--space-2); }
 
-.form-field, .form-field>span, .form-field>label, fieldset>legend,
-#editor-form>.form-field, #editor-form .form-field>span {
-  font-size: var(--text-label);
-  font-weight: var(--weight-label);
-  line-height: 1.4;
-}
-.weekly-heading>div>strong, .today-card-top .context-label, .week-nav .day>span:first-child,
-.calendar-grid th, .calendar-weekdays, .session-toolbar-copy .context-label,
-.rest-mini-title {
-  font-size: var(--text-label);
-  font-weight: var(--weight-label);
-  line-height: 1.35;
-}
-.week-nav .day { gap: var(--space-1); }
-.week-nav .day .day-number { font-size: var(--text-item); }
-:is(.today-detail,.managed-workout-main small,.workout-row small,.history-record .history-session small,
-  .library-item-copy small,.form-hint,.overview-copy small,.post-panel .post-heading p,.history-count) {
-  font-size: var(--text-label);
-  line-height: 1.5;
-}
-:root .kind-badge, .stat-strip dt, #post-workout .post-stats-grid dt, .evo-stat dt,
-.execution-visual-top .progress-label, .execution-control-panel .current-exercise-copy .target,
-.picker-exercise, .picker-unit, .evo-range-caption, .evo-chart-legend {
-  font-size: var(--text-caption);
-  line-height: 1.5;
-}
 .evo-stat dt { white-space: normal; }
 .evo-stats { grid-auto-rows: minmax(var(--overview-stat-height), auto); }
 .evo-stat { height: auto; }
@@ -4717,10 +4684,6 @@ body.rest-minimized .post-panel {
 @media (max-width: 380px) {
   :root { --card-padding: var(--space-4); }
 }
-@media (max-width: 350px) {
-  .week-nav .day>span:first-child { font-size: var(--text-caption); }
-  .managed-workout-main strong, .workout-row strong, .session-workout-name { font-size: var(--text-section); }
-}
 @media (max-height: 600px) {
   body.rest-minimized .execution-visual[data-execution-screen] .execution-visual-bottom {
     max-height: calc(100% - 132px - var(--activity-height));
@@ -4744,17 +4707,123 @@ body.rest-minimized .post-panel {
   body.rest-minimized .execution-visual[data-execution-screen] .execution-visual-bottom,
   body.rest-minimized .post-panel { max-height: none; }
 }
-</style><style data-kore-ai-transfer>.ai-recovery-details{margin-top:24px}.ai-recovery-details>summary{min-height:50px}.ai-change{padding:16px 0;border-bottom:1px solid var(--line)}.ai-change summary{font:500 16px/1.5 var(--font-ui);cursor:pointer;min-height:44px;display:list-item;overflow-wrap:anywhere}.ai-change h4{font:600 14px/1.5 var(--font-ui);margin:16px 0 8px}.ai-prescription-list{padding-left:20px;margin:8px 0}.ai-prescription-list li{margin:12px 0;overflow-wrap:anywhere}.ai-prescription-list p{margin:4px 0}.ai-preview-actions{display:grid;grid-template-columns:1fr;gap:12px;margin-top:20px}#ai-proposal-preview>p{white-space:pre-wrap;overflow-wrap:anywhere}</style></head><body>
+</style><style data-kore-ai-transfer>.ai-recovery-details{margin-top:24px}.ai-recovery-details>summary{min-height:50px}.ai-change{padding:16px 0;border-bottom:1px solid var(--line)}.ai-change summary{font:500 16px/1.5 var(--font-ui);cursor:pointer;min-height:44px;display:list-item;overflow-wrap:anywhere}.ai-change h4{font:600 14px/1.5 var(--font-ui);margin:16px 0 8px}.ai-prescription-list{padding-left:20px;margin:8px 0}.ai-prescription-list li{margin:12px 0;overflow-wrap:anywhere}.ai-prescription-list p{margin:4px 0}.ai-preview-actions{display:grid;grid-template-columns:1fr;gap:12px;margin-top:20px}#ai-proposal-preview>p{white-space:pre-wrap;overflow-wrap:anywhere}</style>
+<style data-kore-typography>
+:root {
+  --type-page: 1.625rem;
+  --type-section: 1.125rem;
+  --type-item: 1rem;
+  --type-label: .875rem;
+  --type-caption: .75rem;
+}
+
+/* Component and responsive rules still own layout, color, and numeric readouts. */
+@layer typography {
+  :where(h1,h2,h3,h4,h5,h6,.profile-card-name,.home-profile-name,
+    .calendar-month-toggle,.session-workout-name,.active-workout-title,
+    .managed-workout-main strong,.workout-row strong,.history-session > strong,
+    #finish-summary,.set-section-heading > strong,.execution-series-title) {
+    font: 700 var(--type-section)/1.3 var(--font-ui) !important;
+    letter-spacing: -.02em !important;
+    text-transform: none !important;
+  }
+
+  :where(.header h1,#editor-dialog .editor-page-heading h2) {
+    font-size: var(--type-page) !important;
+    line-height: 1.2 !important;
+  }
+
+  :where(.overview-copy > strong,.overview-group-heading h4,.library-item-copy > strong,
+    .editor-exercise-head h3,.sort-item-name,.active-workout-exercise,.interval-sequence strong,
+    .local-recovery-option strong,.muscle-option-label,.group-choice) {
+    font: 600 var(--type-item)/1.35 var(--font-ui) !important;
+    letter-spacing: normal !important;
+    text-transform: none !important;
+  }
+
+  :where(.form-field,.numeric-field,.sound-volume > label,fieldset > legend,.setting-row > span,
+    .context-label,.progress-label,.week-nav .day > span:first-child,.calendar-grid th,
+    .calendar-weekdays,.rest-mini-title,.kind-badge,.superset-tag,.active-workout-status,
+    .stat-strip dt,.post-stats-grid dt,.evo-stat dt,.evo-exercise-controls > span,
+    .stage-field label,.editor-section-label > span,.superset-label,.set-label,.sets thead th,
+    .evo-data thead th,.nav-label,.evo-tooltip-label,.execution-series-title > .numeric) {
+    font: 600 var(--type-label)/1.35 var(--font-ui) !important;
+    letter-spacing: normal !important;
+    text-transform: none !important;
+  }
+
+  :where(.today-detail,.weekly-range,.weekly-extra,#recent-workout-empty,.managed-workout-main small,
+    .workout-row small,.history-session small,.history-count,.calendar-empty,.library-item-copy small,
+    .summary-heading > p,.post-heading > p,.form-hint,.form-error,.editing-hint,.target,.session-meta,
+    .active-workout-detail,.time-entry-hint,.picker-exercise,.picker-unit,.profile-optional,
+    .overview-copy > small,.overview-title > span,.overview-group-heading > span,.overview-set > span,
+    .cardio-spec,.cardio-spec > span,.interval-count,.evo-range-caption,.evo-card-heading p,
+    .evo-chart-legend,.evo-tooltip-date,.evo-chart-readout > span,.toast-copy,.editor-exercise-muscles,
+    .library-filter-active > span,#finish-progress,.collection-empty p,.library-no-results,
+    .muscle-chart-legend,.muscle-chart-breakdown,.muscle-chart-label,.muscle-radar figcaption,
+    .evo-section-title p,.evo-note,.group-summary p,.import-summary p,.stat-strip small,
+    .library-media-status > span,.local-recovery-option small) {
+    font: 400 var(--type-label)/1.5 var(--font-ui) !important;
+    letter-spacing: normal !important;
+    text-transform: none !important;
+  }
+
+  :where(.form-field > span,.form-field > label,.numeric-field > span,#finish-notes-details > summary,
+    .library-search-field,.evo-data > summary) {
+    font: 600 var(--type-label)/1.35 var(--font-ui) !important;
+    letter-spacing: normal !important;
+    text-transform: none !important;
+  }
+
+  :where(.button,.settings-link,.selection-field,.selection-option,.number-ticker,
+    .evo-kinds button,.speed-mode button,.media-upload,.form-field > :is(input,select,textarea)) {
+    font: 600 var(--type-item)/1.35 var(--font-ui) !important;
+    letter-spacing: normal !important;
+    text-transform: none !important;
+  }
+
+  :where(.form-field > :is(input,select,textarea)) { font-weight: 400 !important; }
+  :where(.button.compact,.calendar-today,.evo-text-button,.evo-data-date) {
+    font: 600 var(--type-label)/1.35 var(--font-ui) !important;
+  }
+
+  :where(.week-nav .day-number,.calendar-day) {
+    font: 600 var(--type-item)/1.2 var(--font-ui) !important;
+    font-variant-numeric: tabular-nums !important;
+    letter-spacing: normal !important;
+  }
+
+  :where(.day-partial,.day-check small,.evo-axis,.evo-stat dd > span,.execution-series-action) {
+    font-size: var(--type-caption) !important;
+    letter-spacing: normal !important;
+  }
+
+  :where(.weekly-range,.today-detail,.history-session,.post-heading,.target,.context-label,
+    .active-workout-detail,.cardio-spec,.picker-exercise,.overview-copy,.evo-tooltip-date) .numeric {
+    font: inherit !important;
+    font-variant-numeric: tabular-nums !important;
+    letter-spacing: inherit !important;
+  }
+}
+</style>
+</head><body>
 <div id="modal-backdrop" aria-hidden="true" hidden></div>
   <a class="skip" href="#app-main">Pular para o conteúdo</a>
   <div class="shell">
 <header class="header"><div class="page-toolbar" id="page-back-toolbar" hidden><button type="button" class="icon-button back-button" data-page="profile" aria-label="Voltar ao perfil"><i data-icon="chevron" class="arrow-left"></i></button></div><button type="button" id="home-profile" class="home-profile" data-page="profile" aria-label="Olá. Configurar perfil" hidden><span class="avatar" id="home-avatar" aria-hidden="true"><i data-icon="profile"></i></span><span class="home-profile-name" id="home-name">Olá</span></button><h1 id="app-title" class="sr-only" tabindex="-1">Treino Híbrido</h1></header>
     <main id="app-main" tabindex="-1">
-      <section id="week-panel" class="week-panel" aria-label="Acompanhamento da semana">
-        <div class="weekly-overview" id="weekly-overview" aria-live="polite"></div>
-        <nav class="week-nav" id="week-nav" role="tablist" aria-label="Treinos da semana"></nav>
-      </section>
-      <section id="home" role="tabpanel" tabindex="0" aria-label="Treinos do dia selecionado"></section>
+      <div id="home-page">
+        <section id="home" role="tabpanel" tabindex="0" aria-label="Treinos do dia selecionado"></section>
+        <section id="week-panel" class="week-panel" aria-label="Acompanhamento da semana">
+          <div class="weekly-overview" id="weekly-overview" aria-live="polite"></div>
+          <nav class="week-nav" id="week-nav" role="tablist" aria-label="Treinos da semana"></nav>
+        </section>
+        <section id="recent-workouts" class="section-card" aria-labelledby="recent-workouts-title">
+          <div class="section-card-heading"><h2 id="recent-workouts-title">Últimos treinos</h2></div>
+          <ol id="recent-workout-list" role="list" hidden></ol>
+          <p id="recent-workout-empty" hidden>Nenhum treino concluído ainda.</p>
+        </section>
+      </div>
       <div class="storage-alert" id="storage-alert" role="alert" hidden></div>
       <section class="training" id="workout" role="tabpanel" tabindex="0" aria-label="Treino selecionado"></section>
 <section id="manager-dialog" class="app-page" data-page="workouts" aria-labelledby="manager-title" hidden><h2 id="manager-title" class="sr-only">Treinos</h2>    <div class="dialog-body collection-layout"><div id="managed-workouts" class="collection-content"></div><div class="collection-actions"><button class="button primary action full" id="new-workout">Criar treino</button></div></div>
@@ -7309,7 +7378,7 @@ if(KorePersistence.preview&&!KoreStorage.getItem(STORAGE_KEY)){
       function updateDayChecks() {
         const dates = weekDates(), sessions = completedWeekRecords();
         const completed = new Set(sessions.map(s => s.day)), total = PLAN.length, done = PLAN.filter(w => completed.has(w.id)).length, extra = sessions.length - done;
-        $('weekly-overview').innerHTML = `<div class="weekly-heading"><div><strong>Esta semana</strong><span class="weekly-range">${koreMeta(`${displayDate(dates[0])} – ${displayDate(dates[6])}`)}</span></div></div><div class="weekly-progress" role="progressbar" aria-label="Treinos programados concluídos na semana" aria-valuemin="0" aria-valuemax="${total || 1}" aria-valuenow="${done}" aria-valuetext="${total ? done + ' de ' + countText(total, 'treino', 'treinos') : 'Nenhum treino programado'}"><span style="width:${total ? done / total * 100 : 0}%"></span></div>`;
+        $('weekly-overview').innerHTML = `<div class="weekly-heading"><div><h2>Esta semana</h2><span class="weekly-range">${koreMeta(`${displayDate(dates[0])} – ${displayDate(dates[6])}`)}</span></div></div><div class="weekly-progress" role="progressbar" aria-label="Treinos programados concluídos na semana" aria-valuemin="0" aria-valuemax="${total || 1}" aria-valuenow="${done}" aria-valuetext="${total ? done + ' de ' + countText(total, 'treino', 'treinos') : 'Nenhum treino programado'}"><span style="width:${total ? done / total * 100 : 0}%"></span></div>`;
         $('week-nav').querySelectorAll('[data-weekday]').forEach(el => {
           const weekday = +el.dataset.weekday, date = dates[weekday - 1], workouts = PLAN.filter(w => w.weekday === weekday);
           const count = workouts.filter(w => completed.has(w.id)).length, complete = workouts.length > 0 && count === workouts.length;
@@ -7667,7 +7736,7 @@ if(KorePersistence.preview&&!KoreStorage.getItem(STORAGE_KEY)){
       function renderPostWorkout() {
         const session=store.sessions[viewingRecord],summary=TrainingSummary.build(session);if(!summary)return;
         const strength=summary.kind==='strength',date=`${D.weekdays[(new Date(summary.date+'T12:00:00').getDay()+6)%7]} · ${displayDate(summary.date,true)}`,map=KoreMuscleSummary.render(session,store.profile);
-        $('post-workout').innerHTML=`<div class="post-toolbar"><button type="button" class="icon-button back-button" data-post-back aria-label="${esc('Voltar para '+navigationTitle(postWorkoutTarget()))}">${icon('chevron').replace('class="icon"','class="icon arrow-left"')}</button><button type="button" class="icon-button danger secondary" data-delete-record="${esc(session.key)}" aria-label="Excluir registro do treino" aria-haspopup="dialog" aria-controls="confirm-dialog">${icon('trash')}</button></div>
+        $('post-workout').innerHTML=`<div class="post-toolbar"><button type="button" class="icon-button back-button" data-post-back aria-label="${esc('Voltar para '+navigationTitle(postWorkoutTarget()))}">${icon('chevron').replace('class="icon"','class="icon arrow-left"')}</button><button type="button" class="button danger secondary" data-delete-record="${esc(session.key)}" aria-haspopup="dialog" aria-controls="confirm-dialog">${icon('trash')}<span>Excluir registro</span></button></div>
           <div class="post-stage">${map||`<div class="workout-activity-visual" aria-hidden="true">${icon(strength?'dumbbell':session.runMode==='treadmill'?'treadmill':'route')}</div>`}</div>
           <section class="post-panel" data-post-panel data-expanded="false" aria-label="Resumo do treino">
           <button type="button" class="execution-series-toggle post-panel-toggle" data-post-toggle aria-expanded="false" aria-controls="post-complementary" aria-label="Expandir detalhes do treino"><span class="execution-panel-handle" aria-hidden="true"></span></button>
@@ -8221,8 +8290,7 @@ if(KorePersistence.preview&&!KoreStorage.getItem(STORAGE_KEY)){
           }
         });
         for(const [page,id] of Object.entries(pageIds)) $(id).hidden=appView !== page;
-        $('home').hidden=appView !== 'home';
-        $('week-panel').hidden=appView !== 'home';
+        $('home-page').hidden=appView !== 'home';
         $('workout').hidden=!['summary','session'].includes(appView);
         $('workout').setAttribute('role','region');
       }
@@ -8242,6 +8310,7 @@ if(KorePersistence.preview&&!KoreStorage.getItem(STORAGE_KEY)){
           const state=workoutState(w);
           return `<section class="today-card" data-kind="${w.kind}" aria-label="${esc(label)}"><div class="today-photo" aria-hidden="true"></div><div class="today-card-content"><div class="today-card-top"><span class="context-label">${esc(label)}</span>${workoutKindBadge(w.kind)}</div><h2>${esc(w.title)}</h2><p class="today-detail">${workoutDetail(w)}</p><button type="button" class="button primary action" ${state.record ? `data-post-workout="${esc(state.record.key)}"` : `${state.draft ? 'data-resume-workout' : 'data-overview-workout'}="${w.id}"`}>${state.record ? 'Ver resumo' : state.draft ? 'Retomar treino' : 'Ver treino'}${icon('arrow-up-right')}</button></div></section>`;
         }).join('') : `<section class="today-card"><div class="today-card-top"><span class="context-label">${esc(label)}</span></div><h2>${PLAN.length ? 'Dia livre' : 'Nenhum treino'}</h2><button type="button" class="button primary action" data-setup-workout>Criar treino</button></section>`);
+        renderRecentWorkouts();
         $('workout').replaceChildren();
       }
       let motionRoute=null, motionDetail=null;
@@ -8753,6 +8822,19 @@ if(KorePersistence.preview&&!KoreStorage.getItem(STORAGE_KEY)){
       function historySessions() {
         return Object.values(store.sessions).filter(s => s.done).sort((a, b) => b.date.localeCompare(a.date) || b.updatedAt - a.updatedAt);
       }
+      function workoutHistoryRow(session, detail) {
+        return `<button type="button" class="history-record" data-post-workout="${esc(session.key)}"><span class="history-session"><strong>${esc(session.workout.title)}</strong><span class="history-session-meta">${workoutKindBadge(session.workout.kind)}<small>${detail}</small></span></span>${icon('chevron').replace('class="icon"','class="icon arrow-right"')}</button>`;
+      }
+      function renderRecentWorkouts() {
+        const recent = historySessions().slice(0,3);
+        const list = $('recent-workout-list');
+        list.hidden = recent.length === 0;
+        $('recent-workout-empty').hidden = recent.length > 0;
+        updateContent(list,recent.map(session => {
+          const date = '<time datetime="' + esc(session.date) + '">' + koreMeta(displayDate(session.date,true)) + '</time>';
+          return '<li>' + workoutHistoryRow(session,date) + '</li>';
+        }).join(''));
+      }
       function setMonthPickerOpen(open) {
         KoreMotion.swapCalendar($('history-calendar'),$('history-month-picker'),$('history-month-toggle'),open,()=>{
           if(open){monthPickerYear=+historyMonth.slice(0,4);renderMonthPicker();}
@@ -8810,9 +8892,10 @@ if(KorePersistence.preview&&!KoreStorage.getItem(STORAGE_KEY)){
         const dayLabel = new Date(historyDate + 'T12:00:00').toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' });
         $('history-date-title').innerHTML = koreMeta(capitalize(dayLabel));
         const dayRecords = byDate.get(historyDate) || [];
-        updateContent($('history-list'),dayRecords.length ? dayRecords.map(s => {
-          const p = D.progress(s);
-          return `<button type="button" class="history-record" data-history-record="${esc(s.key)}"><span class="history-session"><strong>${esc(s.workout.title)}</strong><span class="history-session-meta">${workoutKindBadge(s.workout.kind)}<small>${koreMeta(`${p.done}/${p.total} ${s.workout.kind === 'strength' ? countNoun(p.total, 'série', 'séries') : countNoun(p.total, 'etapa', 'etapas')}`)}</small></span></span>${icon('chevron').replace('class="icon"','class="icon arrow-right"')}</button>`;
+        updateContent($('history-list'),dayRecords.length ? dayRecords.map(session => {
+          const {done,total} = D.progress(session);
+          const unit = session.workout.kind === 'strength' ? countNoun(total,'série','séries') : countNoun(total,'etapa','etapas');
+          return workoutHistoryRow(session,koreMeta(done + '/' + total + ' ' + unit));
         }).join('') : '<p class="calendar-empty">Nenhum treino nesta data.</p>');
       }
       $('history-prev').addEventListener('click', () => shiftHistoryMonth(-1));
@@ -8850,10 +8933,8 @@ if(KorePersistence.preview&&!KoreStorage.getItem(STORAGE_KEY)){
       $('history-dialog').addEventListener('cancel', e => {
         if (!$('history-month-picker').hidden) { e.preventDefault(); setMonthPickerOpen(false); $('history-month-toggle').focus(); }
       });
-      $('history-list').addEventListener('click', e => {
-        const b = e.target.closest('[data-history-record]'); if (!b) return;
-        openPostWorkout(b.dataset.historyRecord, 'history');
-      });
+      $('history-list').addEventListener('click',handleNavigation);
+      $('recent-workout-list').addEventListener('click',handleNavigation);
 
       function deleteHistory(recordKey = null) {
         const leavingRecord = appView === 'postworkout' && (!recordKey || recordKey === viewingRecord);
