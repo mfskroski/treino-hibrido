@@ -2337,10 +2337,6 @@
     .post-notes p { color:var(--muted); white-space:pre-wrap; font-size:14px; overflow-wrap:anywhere; }
     .post-empty { padding:20px; background:var(--soft); border-radius:18px; font-size:14px; color:var(--muted); }
     #share-dialog { max-width:500px; }
-    .share-settings { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:18px; }
-    .share-settings.is-opaque { grid-template-columns:1fr; }
-    .share-settings .form-field { margin:0; }
-    .share-settings .selection-field { font-size:14px; }
     .share-preview-frame { display:grid; place-items:center; min-height:140px; background:var(--soft); border-radius:18px; overflow:hidden; }
     .share-preview-frame[data-background=transparent] { background-color:#e8e8e8; background-image:conic-gradient(#dedede 25%,transparent 0 50%,#dedede 0 75%,transparent 0); background-size:20px 20px; }
     .share-preview-frame[data-background=transparent][data-text=light] { background-color:#393939; background-image:conic-gradient(#333333 25%,transparent 0 50%,#333333 0 75%,transparent 0); }
@@ -2842,6 +2838,7 @@ body[data-view=progress] .header h1,.summary-heading h2,.post-heading h2{font-fa
 .today-card .kind-badge{flex:none}
 .today-card .context-label{font-size:9px;color:var(--muted)}
 .today-card h2{font-size:24px;max-width:100%;overflow-wrap:anywhere}
+.today-card[data-kind] h2{text-transform:uppercase}
 .today-card .today-detail,.managed-workout-main small,.workout-row small,.summary-heading>p,.stat-strip small,.managed-day-heading h3{font-family:var(--font-ui);font-size:10px;font-weight:400;line-height:1.7;letter-spacing:normal;text-transform:none;color:var(--muted)}
 .today-card .today-detail{margin:8px 0 14px;color:var(--muted)}
 .today-detail .numeric,.managed-workout-main small .numeric,.workout-row small .numeric{font-family:var(--font-ui);font-size:inherit;line-height:inherit;font-weight:inherit;letter-spacing:inherit;font-variant-numeric:tabular-nums}
@@ -4401,7 +4398,12 @@ body:has(dialog[open]:not(.is-closing)) .execution-control-backdrop { opacity:0;
 .execution-visual-media>.exercise-media,.execution-visual-media .media-square{height:100%;width:100%;margin:0;aspect-ratio:auto;background:transparent;border:0;border-radius:0}
 .execution-visual-media .media-square img{width:100%;height:100%;object-fit:contain;object-position:center;mask-image:none;transform:none;position:static}
 .execution-visual-media .media-placeholder{background:transparent}
-.execution-visual-media:empty{background:var(--brand-light)}
+.execution-visual-media>.workout-activity-visual{
+  position:absolute;inset:0;margin:auto;
+  width:clamp(112px,46vmin,200px);height:auto;aspect-ratio:1;
+  color:var(--brand-black);
+}
+.execution-visual-media>.workout-activity-visual>.icon{width:88%;height:88%}
 
 /* One type scale and baseline for series and prescription metadata. */
 .execution-control-panel .current-exercise-copy .target { font:400 12px/1.6 var(--font-ui); letter-spacing:normal; }
@@ -4688,8 +4690,8 @@ body[data-view=postworkout] #app-main.view-entering{animation-name:post-page-in}
 .post-stage .muscle-body-grid{grid-template-rows:minmax(0,1fr);width:100%;height:100%;min-height:0;max-width:420px;padding:4px 20px;gap:32px}
 .post-stage .muscle-body-grid>figure{height:100%;min-height:0;overflow:visible}
 .post-stage .muscle-body-grid .muscle-figure{width:100%;height:100%;max-height:100%;min-height:0;aspect-ratio:auto}
-.post-running-visual{display:grid;place-items:center;width:180px;height:180px;border-radius:50%;background:var(--soft);color:var(--ink)}
-.post-running-visual>.icon{width:104px;height:104px}
+.workout-activity-visual{display:grid;place-items:center;width:180px;height:180px;border-radius:50%;background:var(--soft);color:var(--ink)}
+.workout-activity-visual>.icon{width:104px;height:104px}
 .post-panel{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(760px,calc(100% - 32px));max-height:calc(100dvh - 100px - env(safe-area-inset-top,0px));z-index:8;display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--line);border-radius:var(--radius-dialog,6px);box-shadow:var(--shadow-float);overflow:hidden}
 .post-panel .post-panel-toggle{display:flex;justify-content:center;align-items:center;flex:none;width:100%;height:44px;min-height:44px;padding:0;border:0;background:transparent;color:var(--ink);border-radius:0;touch-action:none}
 .post-panel .post-panel-toggle:is(:hover,:active,:focus-visible){background:transparent}
@@ -4753,7 +4755,7 @@ body[data-view=postworkout] #app-main.view-entering{animation-name:post-page-in}
 .active-workout-clock{display:flex;align-items:center;gap:5px;font:400 11px/18px var(--font-ui);font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap}.active-workout-clock [data-workout-elapsed]{color:var(--muted)}.active-workout-clock .icon{width:14px;height:14px;color:var(--muted)}
 .editor-kind-control{margin:0;min-width:0}.editor-kind-control>button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:38px;padding:8px;font-size:12px}.editor-kind-control>button>.icon{width:18px;height:18px;flex:none}
 #active-workout[data-workout-paused=true] .active-workout-status{color:var(--ink);background:var(--soft);border:1px solid var(--line)}
-.post-running-visual{background:transparent;color:var(--ink);opacity:.18;width:200px;height:200px}.post-running-visual>.icon{width:176px;height:176px}
+.workout-activity-visual{background:transparent;color:var(--ink);opacity:.18;width:200px;height:200px}.workout-activity-visual>.icon{width:176px;height:176px}
 .library-filter-button{width:48px;min-width:48px;padding:12px}.library-filter-button>.icon{width:20px;height:20px}.library-filter-active{justify-content:flex-start;min-height:0}.library-filter-active>span{color:var(--muted)}
 .general-data-field-control .icon-button.danger{color:var(--danger)}
 @media(max-width:350px){.workout-clock{gap:8px}.active-workout-header{gap:6px}.active-workout-title-row{gap:8px}}
@@ -4926,22 +4928,12 @@ body[data-view=progress] #app-title,#evolution-page .record-section-heading>h2,#
 /* Matching home section labels, including the weekday on today's workout. */
  .weekly-heading>div>strong,.today-card-top .context-label,.streak-heading>strong,.streak-heading>span{font:400 12px/1.6 var(--font-ui);letter-spacing:normal;text-transform:none;color:var(--ink)}
 
-/* Swipeable sticker gallery. The checkerboard belongs only to the preview. */
+/* The checkerboard belongs only to the share preview. */
 #share-dialog .dialog-body{display:grid;gap:20px;min-width:0}
 #share-dialog .share-actions{margin:0}
-.share-gallery{position:relative;display:flex;gap:12px;width:100%;min-width:0;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-behavior:auto;scrollbar-width:none;border-radius:var(--card-radius);-webkit-overflow-scrolling:touch}
-.share-gallery::-webkit-scrollbar{display:none}
-.share-gallery:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
-.share-slide{flex:0 0 100%;min-width:0;scroll-snap-align:center;scroll-snap-stop:normal}
-#share-dialog .share-preview-frame{aspect-ratio:4/5;min-height:0;width:100%;position:relative;display:grid;place-items:center;padding:16px;border:0;border-radius:var(--card-radius)}
-#share-dialog .share-preview-frame canvas,#share-dialog .share-preview-frame img{width:100%;height:100%;min-height:0;object-fit:contain;grid-area:1/1;max-height:100%}
-#share-dialog .share-preview-frame .form-hint{grid-area:1/1;padding:24px;text-align:center}
-.share-pagination{display:grid;justify-items:center}
-.share-dots{position:relative;display:flex;justify-content:center;align-items:center;gap:2px}
-.share-dots button{display:grid;place-items:center;width:28px;height:28px;min-width:28px;min-height:28px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--muted)}
-.share-dots button::before{content:"";display:block;width:6px;height:6px;border-radius:50%;background:var(--line);transition:background-color var(--motion-feedback) var(--ease-out),transform var(--motion-feedback) var(--ease-out)}
-.share-dots button[aria-current=true]::before{background:var(--ink);transform:scale(1.333333)}
-@media(prefers-reduced-motion:reduce){.share-gallery{scroll-behavior:auto}.share-dots button::before{transition:none}}
+#share-dialog .share-preview-frame{aspect-ratio:1080/400;min-height:112px;width:100%;padding:12px;border:0;border-radius:var(--card-radius)}
+#share-dialog .share-preview-frame canvas,#share-dialog .share-preview-frame img{grid-area:1/1}
+#share-dialog .share-preview-frame .form-hint{grid-area:1/1;padding:12px;text-align:center}
 
 /* Monochrome activity visuals. Medal metals retain their semantic rank. */
 :root{--activity-accent:#F1F1F1;--achievement-accent:#F5B400;--record-gold:#F5B400;--record-silver:#A5B9CF;--record-bronze:#D9914F}
@@ -4949,6 +4941,11 @@ body[data-view=progress] #app-title,#evolution-page .record-section-heading>h2,#
 /* Rounded outlines for controls added after the original icon set. */
 .icon[data-kore-variant="outline"] [stroke-linecap="butt"] { stroke-linecap: round; }
 .icon[data-kore-variant="outline"] [stroke-linejoin="miter"] { stroke-linejoin: round; }
+
+/* Keep heading weights consistent across pages, cards and dialogs. */
+:is(h1,h2,h3,h4,h5,h6,.session-workout-name,.active-workout-title,.workout-row strong,.managed-workout-main strong) {
+  font-weight:700 !important;
+}
 </style><style data-kore-ai-transfer>.ai-recovery-details{margin-top:24px}.ai-recovery-details>summary{min-height:50px}.ai-change{padding:16px 0;border-bottom:1px solid var(--line)}.ai-change summary{font:500 16px/1.5 var(--font-ui);cursor:pointer;min-height:44px;display:list-item;overflow-wrap:anywhere}.ai-change h4{font:600 14px/1.5 var(--font-ui);margin:16px 0 8px}.ai-prescription-list{padding-left:20px;margin:8px 0}.ai-prescription-list li{margin:12px 0;overflow-wrap:anywhere}.ai-prescription-list p{margin:4px 0}.ai-preview-actions{display:grid;grid-template-columns:1fr;gap:12px;margin-top:20px}#ai-proposal-preview>p{white-space:pre-wrap;overflow-wrap:anywhere}</style></head><body>
 <div id="modal-backdrop" aria-hidden="true" hidden></div>
   <a class="skip" href="#app-main">Pular para o conteúdo</a>
@@ -5202,8 +5199,11 @@ body[data-view=progress] #app-title,#evolution-page .record-section-heading>h2,#
   <dialog id="share-dialog" aria-labelledby="share-title">
     <div class="dialog-header"><h2 id="share-title">Compartilhar treino</h2><button type="button" class="icon-button" data-close="share-dialog" aria-label="Fechar compartilhamento"><i data-icon="close"></i></button></div>
     <div class="dialog-body">
-      <div class="share-gallery" id="share-gallery" role="region" aria-roledescription="carrossel" aria-label="Modelos de compartilhamento" tabindex="0"></div>
-      <div class="share-pagination"><div class="share-dots" id="share-dots" role="group" aria-label="Escolher modelo de compartilhamento"></div><span class="sr-only" id="share-announcement" aria-live="polite"></span></div>
+      <div class="share-preview-frame" id="share-preview-frame" data-background="transparent" data-text="light">
+        <p class="form-hint" id="share-loading" role="status">Preparando imagem…</p>
+        <canvas id="share-preview" role="img" width="1" height="1" hidden></canvas>
+        <img id="share-save-image" alt="Imagem do treino para salvar pelo menu da imagem" hidden>
+      </div>
       <button type="button" class="button secondary" id="share-retry" hidden>Tentar novamente</button><div class="share-actions button-group" data-size="action"><button type="button" class="button primary full" id="share-native" disabled hidden><i data-icon="send"></i>Enviar imagem</button><button type="button" class="button primary full" id="share-download" disabled><i data-icon="download"></i>Salvar imagem</button></div>
     </div>
   </dialog>
@@ -5715,19 +5715,18 @@ const KoreRecordPages=(()=>{
   return Object.freeze({mount});
 })();
 
-/* KORE · Completed-workout stickers, with an optional earned personal best. */
+/* KORE · Completed-workout share card. */
 const KoreShare = (() => {
-  const images=new Map();
-  const templates=Object.freeze([{id:'visual',label:'Treino Híbrido'},{id:'column',label:'Em coluna'},{id:'capsules',label:'Cápsulas'},{id:'record',label:'Recorde pessoal'}].map(Object.freeze));
   const font=(size,label=false,weight=label?400:600)=>`${weight} ${size}px "${label?'IBM Plex Mono':'Inter'}"`;
-  const svgSource=svg=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
-  function loadImage(src){
-    if(!images.has(src)){if(images.size>32)images.clear();images.set(src,new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>resolve(img);img.onerror=()=>{images.delete(src);reject(new Error('share-image-unavailable'));};img.src=src;}));}
-    return images.get(src);
-  }
-  function iconSource(markup,color,size=640){
-    let svg=markup.replace(/currentColor/g,color).replace(/<svg\b[^>]*>/,root=>root.replace(/\s(?:width|height)="[^"]*"/g,'').replace('<svg',`<svg width="${size}" height="${size}"`));
-    if(!svg.includes('xmlns='))svg=svg.replace('<svg','<svg xmlns="http://www.w3.org/2000/svg"');return svgSource(svg);
+  function loadIcon(markup,color){
+    let svg=markup.replace(/currentColor/g,color).replace(/<svg\b[^>]*>/,root=>root.replace(/\s(?:width|height)="[^"]*"/g,'').replace('<svg','<svg width="144" height="144"'));
+    if(!svg.includes('xmlns='))svg=svg.replace('<svg','<svg xmlns="http://www.w3.org/2000/svg"');
+    return new Promise((resolve,reject)=>{
+      const image=new Image();
+      image.onload=()=>resolve(image);
+      image.onerror=()=>reject(new Error('share-image-unavailable'));
+      image.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+    });
   }
   function duration(seconds){
     if(!Number.isFinite(seconds)||seconds==null)return '—';
@@ -5735,17 +5734,6 @@ const KoreShare = (() => {
     return h?`${h} h ${m} min ${s} s`:`${m} min ${s} s`;
   }
   function number(value){return value==null||!Number.isFinite(value)?'—':value.toLocaleString('pt-BR',value>=100000?{notation:'compact',maximumFractionDigits:1}:{maximumFractionDigits:2});}
-  function recordInfo(record,summary){
-    if(!record||record.rank!==1||record.exerciseKey||record.kind!==summary.kind||!Number.isFinite(record.value)||record.value<=0)return null;
-    const definitions={volume:{kind:'strength',raw:summary.volume,label:'MAIOR VOLUME',short:'volume',value:`${number(record.value)} kg`},distance:{kind:'cardio',raw:summary.distanceKm,label:'MAIOR DISTÂNCIA',short:'distância',value:`${number(record.value)} km`},pace:{kind:'cardio',raw:summary.paceSeconds==null?null:Math.round(summary.paceSeconds),label:'MELHOR PACE MÉDIO',short:'pace',value:`${Math.floor(Math.round(record.value)/60)}:${String(Math.round(record.value)%60).padStart(2,'0')} min/km`}};
-    const info=definitions[record.metric];
-    return info&&info.kind===summary.kind&&Number.isFinite(info.raw)&&Math.abs(info.raw-record.value)<1e-5?info:null;
-  }
-  function options(summary,records=[],{hasMap=true}={}){
-    const seen=new Set(),visual=summary.kind==='strength'?(hasMap?'mapa muscular':'ícone de força'):summary.runMode==='treadmill'?'esteira':'rota',result=[{id:'visual',template:'visual',showVisual:true,label:'Treino Híbrido · com '+visual},{id:'visual-clean',template:'visual',showVisual:false,label:'Treino Híbrido · só dados'},{id:'column',template:'column',showVisual:true,label:'Em coluna · com '+visual},{id:'column-clean',template:'column',showVisual:false,label:'Em coluna · só dados'},{id:'capsules',template:'capsules',showVisual:false,label:'Cápsulas'}];
-    for(const record of records){const info=recordInfo(record,summary);if(!info||seen.has(record.metric))continue;seen.add(record.metric);result.push({id:'record-'+record.metric,template:'record',label:'Recorde · '+info.short,record});}
-    return result;
-  }
   function fit(ctx,values,widths,max,label=false){
     ctx.font=font(max,label);
     return Math.min(max,...values.map((value,i)=>Math.floor(max*widths[i]/Math.max(1,ctx.measureText(String(value)).width))));
@@ -5767,72 +5755,30 @@ const KoreShare = (() => {
   function backdrop(ctx,width,height){
     const r=48;ctx.beginPath();ctx.moveTo(r,0);ctx.lineTo(width-r,0);ctx.quadraticCurveTo(width,0,width,r);ctx.lineTo(width,height-r);ctx.quadraticCurveTo(width,height,width-r,height);ctx.lineTo(r,height);ctx.quadraticCurveTo(0,height,0,height-r);ctx.lineTo(0,r);ctx.quadraticCurveTo(0,0,r,0);ctx.closePath();ctx.fillStyle='rgba(8,8,8,.76)';ctx.fill();
   }
-  function capsule(ctx,x,y,width,height,{fill=null,stroke='#FFFFFF'}={}){
-    const r=height/2;ctx.beginPath();ctx.moveTo(x+r,y);ctx.lineTo(x+width-r,y);ctx.quadraticCurveTo(x+width,y,x+width,y+r);ctx.quadraticCurveTo(x+width,y+height,x+width-r,y+height);ctx.lineTo(x+r,y+height);ctx.quadraticCurveTo(x,y+height,x,y+r);ctx.quadraticCurveTo(x,y,x+r,y);ctx.closePath();
-    if(fill){ctx.fillStyle=fill;ctx.fill();}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=3;ctx.stroke();}
-  }
-  function drawCapsules(ctx,summary,stats,logo,kindImage,accent){
-    const top=490,ordered=summary.kind==='cardio'?[stats[0],{...stats[2],label:'PACE'},stats[1]]:stats,columns=[{x:56,y:610,w:476},{x:548,y:610,w:476},{x:180,y:738,w:720}];
-    capsule(ctx,56,top,260,104,{fill:accent,stroke:accent});const logoHeight=188*logo.naturalHeight/logo.naturalWidth;ctx.drawImage(logo,92,top+(104-logoHeight)/2,188,logoHeight);
-    capsule(ctx,332,top,572,104);capsule(ctx,920,top,104,104);
-    if(kindImage)ctx.drawImage(kindImage,944,top+24,56,56);
-    const match=/^(\d{4})-(\d{2})-(\d{2})$/.exec(summary.date||''),parts=match?[{text:String(Number(match[3]))+' ',label:false},{text:['JAN','FEV','MAR','ABR','MAI','JUN','JUL','AGO','SET','OUT','NOV','DEZ'][Number(match[2])-1]||'—',label:true},{text:' '+match[1],label:false}]:[{text:'—',label:false}];
-    const widths=parts.map(part=>{ctx.font=font(36,part.label,400);return ctx.measureText(part.text).width;});let x=618-widths.reduce((a,b)=>a+b,0)/2;
-    parts.forEach((part,i)=>{ctx.font=font(36,part.label,400);ctx.fillStyle='#FFFFFF';ctx.textAlign='left';ctx.fillText(part.text,x,top+65);x+=widths[i];});
-    ctx.font=font(36,true);const labelWidths=ordered.map(stat=>ctx.measureText(stat.label).width),valueSize=fit(ctx,ordered.map(stat=>stat.value),columns.map((c,i)=>c.w-64-labelWidths[i]-20),64);
-    ordered.forEach((stat,i)=>{const c=columns[i];capsule(ctx,c.x,c.y,c.w,112);ctx.font=font(valueSize);const valueWidth=ctx.measureText(String(stat.value)).width,total=labelWidths[i]+20+valueWidth,start=c.x+(c.w-total)/2;ctx.textAlign='left';ctx.fillStyle='#FFFFFF';ctx.font=font(36,true);const labelMetrics=ctx.measureText(stat.label);ctx.fillText(stat.label,start,c.y+56+(labelMetrics.actualBoundingBoxAscent-labelMetrics.actualBoundingBoxDescent)/2);ctx.font=font(valueSize);const valueMetrics=ctx.measureText(String(stat.value));ctx.fillText(String(stat.value),start+labelWidths[i]+20,c.y+56+(valueMetrics.actualBoundingBoxAscent-valueMetrics.actualBoundingBoxDescent)/2);});
-  }
-  async function drawBodies(ctx,muscles,xs,y,width,height,accent){
-    const primary=muscles.groups.filter(g=>g.primary>0).map(g=>g.id),secondary=muscles.groups.filter(g=>!g.primary&&g.secondary>0).map(g=>g.id),bodyFill=KoreMuscles.palettes.dark.body;
-    const bodies=await Promise.all(['front','back'].map(view=>{const svg=KoreMuscles.svg({view,model:muscles.model,primary,secondary,theme:'dark'}).replaceAll(`fill="${bodyFill}"`,'fill="none"').replaceAll(`fill="${KoreMuscles.palettes.dark.primary}"`,`fill="${accent}"`).replace('<svg',`<svg width="${width*2}" height="${height*2}"`);return loadImage(svgSource(svg));}));
-    bodies.forEach((body,i)=>ctx.drawImage(body,xs[i],y,width,height));
-  }
-  async function draw({summary,metrics,assets,muscles=null,activityIcon=null,modeIcon=null,medalIcon=null,template='visual',showVisual=true,record=null}){
-    const achievement=recordInfo(record,summary);
-    template=templates.some(t=>t.id===template)&&!(template==='record'&&!achievement)?template:'visual';
-    const accent=getComputedStyle(document.documentElement).getPropertyValue('--activity-accent').trim()||'#F1F1F1',ink='#FFFFFF',strength=summary.kind==='strength',hasMap=strength&&Boolean(muscles?.groups?.length);
-    const [logo,kindImage,logoBlack]=await Promise.all([loadImage(assets.logoWhite),activityIcon?loadImage(iconSource(activityIcon,ink)):null,template==='capsules'?loadImage(assets.logoBlack):null,document.fonts.load(font(132)),document.fonts.load(font(40,true)),document.fonts.ready]);
-    const canvas=document.createElement('canvas');canvas.width=1080;canvas.height=template==='visual'?(showVisual?(hasMap?1152:960):400):template==='column'?(showVisual?(hasMap?1560:1350):1040):1350;
-    const ctx=canvas.getContext('2d');if(!ctx)throw new Error('canvas-unavailable');
-    ctx.clearRect(0,0,canvas.width,canvas.height);ctx.textBaseline='alphabetic';ctx.fillStyle=ink;
-    const stats=statistics(summary,metrics);
-    if(template==='record'){
-      const gold=getComputedStyle(document.documentElement).getPropertyValue('--achievement-accent').trim()||'#F5B400',center=400;
-      ctx.beginPath();ctx.arc(540,center,108,0,Math.PI*2);ctx.fillStyle=gold;ctx.fill();
-      if(medalIcon){const medal=await loadImage(iconSource(medalIcon,'#080808'));ctx.drawImage(medal,470,center-70,140,140);}
-      ctx.textAlign='center';ctx.fillStyle=ink;ctx.font=font(40,true);ctx.fillText(achievement.label,540,640);
-      ctx.font=font(fit(ctx,[achievement.value],[968],132));ctx.fillText(achievement.value,540,798);
-      ctx.font=font(38,true);ctx.fillText('RECORDE PESSOAL',540,886);
-      ctx.drawImage(logo,408,1040,264,264*logo.naturalHeight/logo.naturalWidth);
-    }else if(template==='capsules'){
-      drawCapsules(ctx,summary,stats,logoBlack,kindImage,accent);
-    }else if(template==='column'){
-      const ordered=strength?stats:[stats[0],stats[2],stats[1]],valueSize=fit(ctx,ordered.map(s=>s.value),[968,968,968],100);
-      ctx.textAlign='center';
-      ordered.forEach((stat,i)=>{const y=132+i*(showVisual&&hasMap?230:260);ctx.fillStyle=ink;ctx.font=font(40,true);ctx.fillText(stat.label,540,y);ctx.font=font(valueSize);ctx.fillText(String(stat.value),540,y+116);});
-      const markup=strength?activityIcon:modeIcon;
-      if(showVisual&&hasMap)await drawBodies(ctx,muscles,[210,620],790,250,598,accent);
-      else if(showVisual&&markup){const hero=await loadImage(iconSource(markup,accent));ctx.drawImage(hero,426,866,228,228);}
-      ctx.drawImage(logo,420,showVisual?(hasMap?1450:1200):900,240,240*logo.naturalHeight/logo.naturalWidth);
-    }else{
-      backdrop(ctx,canvas.width,canvas.height);ctx.textAlign='left';
-      ctx.drawImage(logo,56,56,224,224*logo.naturalHeight/logo.naturalWidth);
-      typeBadge(ctx,kindImage,strength?'FORÇA':'CORRIDA',ink);row(ctx,stats,strength,ink);
-      if(!showVisual)return canvas;
-      if(hasMap){
-        await drawBodies(ctx,muscles,[142,620],344,318,760,accent);
-      }else{
-        const markup=!strength?modeIcon:activityIcon;
-        if(markup){const hero=await loadImage(iconSource(markup,accent,896));ctx.save();ctx.globalAlpha=.7;ctx.drawImage(hero,316,416,448,448);ctx.restore();}
-      }
-    }
+  async function draw({summary,metrics,activityIcon}){
+    const wordmark='Treino Híbrido',wordmarkFont=font(56,false,700),ink='#FFFFFF';
+    const [kindImage]=await Promise.all([
+      loadIcon(activityIcon,ink),
+      document.fonts.load(wordmarkFont,wordmark),
+      document.fonts.load(font(72)),
+      document.fonts.load(font(40,true))
+    ]);
+    const canvas=document.createElement('canvas');
+    canvas.width=1080;canvas.height=400;
+    const ctx=canvas.getContext('2d');
+    if(!ctx)throw new Error('canvas-unavailable');
+    backdrop(ctx,canvas.width,canvas.height);
+    ctx.textAlign='left';ctx.textBaseline='alphabetic';ctx.fillStyle=ink;ctx.font=wordmarkFont;
+    const {actualBoundingBoxAscent,actualBoundingBoxDescent}=ctx.measureText(wordmark);
+    ctx.fillText(wordmark,56,80+(actualBoundingBoxAscent-actualBoundingBoxDescent)/2);
+    const strength=summary.kind==='strength';
+    typeBadge(ctx,kindImage,strength?'FORÇA':'CORRIDA',ink);
+    row(ctx,statistics(summary,metrics),strength,ink);
     return canvas;
   }
-  return Object.freeze({draw,templates,options});
+  return Object.freeze({draw});
 })();
 
-const KoreShareAssets = {"logoWhite": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20100%22%20width%3D%22400%22%20height%3D%22100%22%3E%3Ctext%20x%3D%220%22%20y%3D%2266%22%20fill%3D%22%23FFFFFF%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2251%22%20font-weight%3D%22700%22%3ETreino%20H%C3%ADbrido%3C%2Ftext%3E%3C%2Fsvg%3E", "logoBlack": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20100%22%20width%3D%22400%22%20height%3D%22100%22%3E%3Ctext%20x%3D%220%22%20y%3D%2266%22%20fill%3D%22%23080808%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2251%22%20font-weight%3D%22700%22%3ETreino%20H%C3%ADbrido%3C%2Ftext%3E%3C%2Fsvg%3E"};
-/* One non-modal action dropdown for execution and completed workouts. */
 const KoreWorkoutMenu = (() => {
   let bindings=null, menu=null, current=null;
   const escape=value=>String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
@@ -8152,7 +8098,7 @@ if(KorePersistence.preview&&!KoreStorage.getItem(STORAGE_KEY)){
         const session=store.sessions[viewingRecord],summary=TrainingSummary.build(session);if(!summary)return;
         const strength=summary.kind==='strength',date=`${D.weekdays[(new Date(summary.date+'T12:00:00').getDay()+6)%7]} · ${displayDate(summary.date,true)}`,map=KoreMuscleSummary.render(session,store.profile);
         $('post-workout').innerHTML=`<div class="post-toolbar"><button type="button" class="icon-button back-button" data-post-back aria-label="${esc('Voltar para '+navigationTitle(postWorkoutTarget()))}">${icon('chevron').replace('class="icon"','class="icon arrow-left"')}</button><button type="button" class="icon-button" data-post-options aria-label="Opções do treino" aria-haspopup="menu" aria-expanded="false" aria-controls="workout-options-menu">${icon('menu')}</button></div>
-          <div class="post-stage">${map||`<div class="post-running-visual" aria-hidden="true">${icon(strength?'dumbbell':session.runMode==='treadmill'?'treadmill':'route')}</div>`}</div>
+          <div class="post-stage">${map||`<div class="workout-activity-visual" aria-hidden="true">${icon(strength?'dumbbell':session.runMode==='treadmill'?'treadmill':'route')}</div>`}</div>
           <section class="post-panel" data-post-panel data-expanded="false" aria-label="Resumo do treino">
           <button type="button" class="execution-series-toggle post-panel-toggle" data-post-toggle aria-expanded="false" aria-controls="post-complementary" aria-label="Expandir detalhes do treino"><span class="execution-panel-handle" aria-hidden="true"></span></button>
           <div class="post-panel-summary"><div class="post-heading">${workoutKindBadge(summary.kind)}<h2 id="post-workout-title" tabindex="-1">${esc(summary.title)}</h2><p>${koreMeta(date)}</p></div>
@@ -8199,65 +8145,57 @@ if(KorePersistence.preview&&!KoreStorage.getItem(STORAGE_KEY)){
         else if (button.dataset.shareRecord) openShareWorkout(button.dataset.shareRecord);
       });
 
-      let shareRecordKey=null,shareFile=null,shareBlob=null,shareRenderToken=0,shareOptions=[],shareActive=0,shareGallery=null;
-      const shareRenders=new Map();
-      function releaseShareImage(){shareBlob=null;shareFile=null;}
+      let shareRecordKey=null,shareFile=null,shareBlob=null,shareRenderToken=0;
       function supportsImageShare(file){
         try{return !!(file&&window.isSecureContext&&navigator.share&&navigator.canShare?.({files:[file]}));}catch{return false;}
       }
       function updateShareExport(){
-        const option=shareOptions[shareActive],render=option&&shareRenders.get(option.id);
-        releaseShareImage();if(render?.blob){shareBlob=render.blob;shareFile=render.file;$('share-download').dataset.filename=render.filename;}
         const supported=supportsImageShare(shareFile);
         $('share-native').hidden=!supported;$('share-native').disabled=!supported;
-        $('share-download').classList.toggle('primary',!supported);$('share-download').disabled=!shareBlob;$('share-retry').hidden=!render?.error;
-      }
-      function selectShareOption(index){
-        if(!shareOptions.length)return;shareActive=Math.max(0,Math.min(index,shareOptions.length-1));
-        const slide=$('share-gallery').children[shareActive];
-        if(slide.querySelector('canvas').id!=='share-preview'){
-          for(const id of ['share-preview','share-preview-frame','share-loading','share-save-image'])$(id)?.removeAttribute('id');
-          slide.querySelector('canvas').id='share-preview';slide.querySelector('.share-preview-frame').id='share-preview-frame';slide.querySelector('.form-hint').id='share-loading';slide.querySelector('img').id='share-save-image';
-        }
-        $('share-announcement').textContent=`Modelo ${shareActive+1} de ${shareOptions.length}: ${shareOptions[shareActive].label}`;updateShareExport();
-      }
-      function buildShareGallery(summary){
-        shareGallery?.destroy();shareGallery=null;
-        shareOptions=KoreShare.options(summary,workoutRecordData(shareRecordKey),{hasMap:KoreMuscles.summarize(store.sessions[shareRecordKey]).groups.length>0});shareActive=0;
-        $('share-gallery').innerHTML=shareOptions.map((option,index)=>`<div class="share-slide" aria-hidden="${index!==0}" role="group" aria-roledescription="slide" aria-label="${index+1} de ${shareOptions.length}: ${esc(option.label)}"><div class="share-preview-frame" data-background="transparent" data-text="light" aria-busy="true"><p class="form-hint" role="status">Preparando imagem…</p><canvas role="img" width="1" height="1" hidden></canvas><img alt="Imagem do treino para salvar pelo menu da imagem" hidden></div></div>`).join('');
-        $('share-dots').innerHTML=shareOptions.map((option,index)=>`<button type="button" data-share-index="${index}" aria-label="Modelo ${index+1} de ${shareOptions.length}: ${esc(option.label)}" aria-current="${index===0}"></button>`).join('');
-        $('share-gallery').scrollLeft=0;selectShareOption(0);
+        $('share-download').classList.toggle('primary',!supported);$('share-download').disabled=!shareBlob;
       }
       async function renderSharePreview(){
         const token=++shareRenderToken,session=store.sessions[shareRecordKey],summary=TrainingSummary.build(session);
-        shareRenders.clear();updateShareExport();
-        if(!summary){$('share-loading').textContent='Este registro não está mais disponível.';return;}
-        const muscles=KoreMuscles.summarize(session);
-        await Promise.all(shareOptions.map(async(option,index)=>{
-          const slide=$('share-gallery').children[index],frame=slide.querySelector('.share-preview-frame'),loading=slide.querySelector('.form-hint'),preview=slide.querySelector('canvas'),image=slide.querySelector('img');
-          preview.hidden=true;loading.hidden=false;loading.textContent='Preparando imagem…';frame.setAttribute('aria-busy','true');image.onload=null;image.onerror=null;image.removeAttribute('src');image.hidden=true;
-          try{
-            const canvas=await KoreShare.draw({summary,metrics:summaryMetrics(summary),assets:KoreShareAssets,...option,activityIcon:icon(summary.kind==='strength'?'dumbbell':'run'),modeIcon:summary.kind==='cardio'?icon(session.runMode==='treadmill'?'treadmill':'route'):null,medalIcon:icon('medal-first-place','filled'),muscles:{...muscles,model:KoreMuscles.modelFor(store.profile)}});
-            if(token!==shareRenderToken||!$('share-dialog').open)return;
-            const blob=await new Promise((resolve,reject)=>canvas.toBlob(value=>value?resolve(value):reject(new Error('export-failed')),'image/png'));
-            if(token!==shareRenderToken||!$('share-dialog').open)return;
-            const filename=`treino-hibrido-${summary.kind}-${option.id}-${summary.date}.png`,file=typeof File==='function'?new File([blob],filename,{type:'image/png'}):null;
-            preview.width=canvas.width;preview.height=canvas.height;const context=preview.getContext('2d');if(!context)throw new Error('preview-unavailable');context.drawImage(canvas,0,0);
-            const description=option.record?`Recorde pessoal: ${evolutionMetricText(option.record.value,option.record.metric)}.`:summaryMetrics(summary).slice(0,3).map(metric=>metric.exact).join('. ')+'.';
-            preview.setAttribute('aria-label',`${option.label}. ${summary.title}, ${displayDate(summary.date,true)}. ${description}`);
-            shareRenders.set(option.id,{blob,file,filename});preview.hidden=false;loading.hidden=true;
-          }catch{
-            if(token!==shareRenderToken)return;
-            shareRenders.set(option.id,{error:true});loading.textContent='Não foi possível gerar a imagem.';
-          }finally{
-            if(token===shareRenderToken){frame.setAttribute('aria-busy','false');if(index===shareActive)updateShareExport();}
+        const frame=$('share-preview-frame'),loading=$('share-loading'),preview=$('share-preview'),image=$('share-save-image');
+        shareBlob=null;shareFile=null;updateShareExport();
+        $('share-retry').hidden=true;preview.hidden=true;loading.hidden=false;image.hidden=true;
+        image.onload=null;image.onerror=null;image.removeAttribute('src');
+        if(!summary){
+          loading.textContent='Este registro não está mais disponível.';
+          frame.setAttribute('aria-busy','false');
+          return;
+        }
+        loading.textContent='Preparando imagem…';frame.setAttribute('aria-busy','true');
+        try{
+          const metrics=summaryMetrics(summary);
+          const canvas=await KoreShare.draw({summary,metrics,activityIcon:icon(summary.kind==='strength'?'dumbbell':'run')});
+          if(token!==shareRenderToken||!$('share-dialog').open)return;
+          const blob=await new Promise((resolve,reject)=>canvas.toBlob(value=>value?resolve(value):reject(new Error('export-failed')),'image/png'));
+          if(token!==shareRenderToken||!$('share-dialog').open)return;
+          const filename=`treino-hibrido-${summary.kind}-visual-clean-${summary.date}.png`;
+          const file=typeof File==='function'?new File([blob],filename,{type:'image/png'}):null;
+          preview.width=canvas.width;preview.height=canvas.height;
+          const context=preview.getContext('2d');
+          if(!context)throw new Error('preview-unavailable');
+          context.drawImage(canvas,0,0);
+          const description=metrics.slice(0,3).map(metric=>metric.exact).join('. ');
+          preview.setAttribute('aria-label',`${summary.title}, ${displayDate(summary.date,true)}. ${description}.`);
+          shareBlob=blob;shareFile=file;$('share-download').dataset.filename=filename;
+          preview.hidden=false;loading.hidden=true;
+        }catch{
+          if(token!==shareRenderToken||!$('share-dialog').open)return;
+          loading.textContent='Não foi possível gerar a imagem.';$('share-retry').hidden=false;
+        }finally{
+          if(token===shareRenderToken&&$('share-dialog').open){
+            frame.setAttribute('aria-busy','false');updateShareExport();
           }
-        }));
+        }
       }
       function openShareWorkout(recordKey){
-        const summary=TrainingSummary.build(store.sessions[recordKey]);if(!summary||!store.sessions[recordKey]?.done)return;
-        shareRecordKey=recordKey;shareRenders.clear();buildShareGallery(summary);
-        if(openDialog('share-dialog')){shareGallery=KoreShareGallery.mount({viewport:$('share-gallery'),dots:$('share-dots'),onChange:selectShareOption});renderSharePreview();}
+        const session=store.sessions[recordKey];
+        if(!session?.done||!TrainingSummary.build(session))return;
+        shareRecordKey=recordKey;
+        if(openDialog('share-dialog'))renderSharePreview();
       }
       $('share-retry').addEventListener('click',renderSharePreview);
       function showSaveableShareImage() {
@@ -8294,10 +8232,10 @@ if(KorePersistence.preview&&!KoreStorage.getItem(STORAGE_KEY)){
       });
       $('share-dialog').addEventListener('close',()=>{
         if($('share-dialog').open)return;
-        shareRenderToken++;shareRecordKey=null;shareGallery?.destroy();shareGallery=null;
-        $('share-gallery').querySelectorAll('img').forEach(image=>{image.onload=null;image.onerror=null;image.removeAttribute('src');});
-        $('share-gallery').querySelectorAll('canvas').forEach(canvas=>{canvas.width=1;canvas.height=1;});
-        $('share-gallery').replaceChildren();$('share-dots').replaceChildren();$('share-announcement').textContent='';shareRenders.clear();shareOptions=[];shareActive=0;releaseShareImage();
+        shareRenderToken++;shareRecordKey=null;shareBlob=null;shareFile=null;updateShareExport();
+        const image=$('share-save-image'),preview=$('share-preview');
+        image.onload=null;image.onerror=null;image.removeAttribute('src');image.hidden=true;
+        preview.hidden=true;preview.width=1;preview.height=1;
         if(appView==='postworkout')$('post-workout').querySelector('[data-post-options]')?.focus({preventScroll:true});
       });
       function focusNavigation(exercises, index) {
@@ -8317,7 +8255,7 @@ if(KorePersistence.preview&&!KoreStorage.getItem(STORAGE_KEY)){
         const ex = exercises[index];
         if (!locked) rememberActiveWorkout(session, ex.id);
         $('workout').innerHTML = KoreExecutionVisual.render({
-          media: mediaFrame(ex),
+          media: mediaFrame(ex) || `<div class="workout-activity-visual" aria-hidden="true">${icon('dumbbell')}</div>`,
           toolbar: `<div class="view-toolbar session-toolbar"><button type="button" class="icon-button back-button" data-session-back aria-label="Voltar para o início">${icon('chevron').replace('class="icon"','class="icon arrow-left"')}</button><div class="session-toolbar-copy"><p class="session-workout-name" id="session-workout-name">${esc(workout.title)}</p><span class="context-label" id="progress-label"></span></div>${KoreWorkoutMenu.render({icon,cancelKey:locked || !isOngoingDraft(session) ? null : session.key})}</div>`,
           progress: sessionProgress(),
           controller: focusedSessionControls(workout,session,exercises,index),
