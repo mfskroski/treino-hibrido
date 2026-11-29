@@ -4775,7 +4775,7 @@ body.rest-minimized .post-panel {
     text-transform: none !important;
   }
 
-  :where(.button,.settings-link,.selection-field,.selection-option,.number-ticker,
+  :where(.button,.settings-link,.settings-item-label,.selection-field,.selection-option,.number-ticker,
     .evo-kinds button,.speed-mode button,.media-upload,.form-field > :is(input,select,textarea)) {
     font: 600 var(--type-item)/1.35 var(--font-ui) !important;
     letter-spacing: normal !important;
@@ -4806,7 +4806,17 @@ body.rest-minimized .post-panel {
   }
 }
 </style>
-</head><body>
+<style>
+#pain-fields:not([hidden]),#pain-rows {display:grid;gap:16px}
+#pain-add {width:100%;justify-self:stretch;justify-content:center;text-align:center}
+.pain-row {align-items:end}
+.pain-row .form-field,#five-form .section-card,#feedback-context {margin:0}
+#five-history {max-height:24vh;overflow:auto;padding-inline:var(--card-padding)}
+.pain-row .form-field {margin:0}
+#five-history .form-hint {padding:var(--card-padding);margin:0}
+#feedback-form {container-type:inline-size}
+@container(max-width:400px){.pain-row.form-grid{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
 <div id="modal-backdrop" aria-hidden="true" hidden></div>
   <a class="skip" href="#app-main">Pular para o conteúdo</a>
   <div class="shell">
@@ -4882,9 +4892,10 @@ body.rest-minimized .post-panel {
 
   
 <section class="section-card profile-section" aria-labelledby="profile-settings-title"><div class="section-card-heading"><h2 id="profile-settings-title">Configuração</h2></div>
-  <div class="profile-settings"><button type="button" class="settings-link" id="general-data-open"><i data-icon="profile"></i><span>Dados gerais</span><i data-icon="chevron" class="settings-chevron"></i></button><button type="button" class="settings-link" id="my-exercises-open"><i data-icon="strenght"></i><span>Meus exercícios</span><i data-icon="chevron" class="settings-chevron"></i></button><button type="button" class="settings-link" id="rest-settings-open"><i data-icon="timer"></i><span>Temporizador</span><i data-icon="chevron" class="settings-chevron"></i></button><button type="button" class="settings-link" id="backup-open"><i data-icon="download"></i><span>Backup</span><i data-icon="chevron" class="settings-chevron"></i></button><div class="settings-row"><i data-icon="moon"></i><span>Tema escuro</span><button type="button" id="theme-toggle" class="settings-switch" role="switch" aria-label="Tema escuro" aria-checked="false"><span></span></button></div></div>
+  <div class="profile-settings"><button type="button" class="settings-link" id="general-data-open"><i data-icon="profile"></i><span>Dados gerais</span><i data-icon="chevron" class="settings-chevron"></i></button><button type="button" class="settings-link" id="my-exercises-open"><i data-icon="strenght"></i><span>Meus exercícios</span><i data-icon="chevron" class="settings-chevron"></i></button><button type="button" class="settings-link" id="rest-settings-open"><i data-icon="timer"></i><span>Temporizador</span><i data-icon="chevron" class="settings-chevron"></i></button><button type="button" class="settings-link" id="backup-open"><i data-icon="download"></i><span>Backup</span><i data-icon="chevron" class="settings-chevron"></i></button><div class="settings-row"><i data-icon="moon"></i><span class="settings-item-label">Tema escuro</span><button type="button" id="theme-toggle" class="settings-switch" role="switch" aria-label="Tema escuro" aria-checked="false"><span></span></button></div></div>
   </section>
   <section class="section-card profile-section" aria-labelledby="profile-evolution-title"><div class="section-card-heading"><h2 id="profile-evolution-title">Evolução</h2></div><div class="profile-settings">
+    <button type="button" class="settings-link" id="five-open" aria-haspopup="dialog"><i data-icon="run"></i><span>Registrar tempo de 5 km</span><i data-icon="chevron" class="settings-chevron"></i></button>
     <button type="button" class="settings-link" id="evolution-overview-open" data-page="progress"><i data-icon="progress"></i><span>Visão geral</span><i data-icon="chevron" class="settings-chevron"></i></button>
   </div></section>
   <div class="section-card profile-cleanup"><button type="button" class="settings-link danger" id="profile-delete-account" aria-haspopup="dialog" aria-controls="confirm-dialog"><i data-icon="trash"></i><span>Apagar conta</span><i data-icon="chevron" class="settings-chevron"></i></button></div>
@@ -5044,6 +5055,22 @@ body.rest-minimized .post-panel {
     </div><p id="general-error" class="form-error" role="alert" hidden></p><div class="general-data-actions button-group" data-size="action"><button type="button" class="button" data-close="general-data-dialog">Cancelar</button><button type="submit" class="button primary">Salvar</button></div>
   </form>
 </dialog>
+  <dialog id="feedback-dialog" aria-labelledby="feedback-title">
+    <div class="dialog-header"><h2 id="feedback-title">Pós-treino</h2><button type="button" class="icon-button" data-close="feedback-dialog" aria-label="Fechar"><i data-icon="close"></i></button></div>
+    <form class="dialog-body" id="feedback-form" novalidate>
+      <div class="general-data-fields"><p class="form-hint" id="feedback-context"></p><div class="form-field"><span id="feedback-effort-label">Esforço do treino · opcional</span><div class="general-data-field-control"><button type="button" class="number-ticker" id="feedback-effort" aria-haspopup="dialog" aria-controls="ticker-dialog" aria-labelledby="feedback-effort-label feedback-effort"></button><button type="button" class="icon-button danger" id="effort-clear" aria-label="Limpar esforço" hidden><i data-icon="trash"></i></button></div></div><div class="form-field"><span id="feedback-pain-label">Sentiu alguma dor?</span><button type="button" class="selection-field" id="feedback-pain" aria-haspopup="dialog" aria-controls="selection-dialog" aria-labelledby="feedback-pain-label feedback-pain"></button></div><div id="pain-fields" hidden><div id="pain-rows"></div><button type="button" class="button compact" id="pain-add">Adicionar área</button></div><div class="form-field"><span id="feedback-completed-label">Foi até o fim?</span><button type="button" class="selection-field" id="feedback-completed" aria-haspopup="dialog" aria-controls="selection-dialog" aria-labelledby="feedback-completed-label feedback-completed"></button></div></div>
+      <p class="form-error" id="feedback-error" role="alert" hidden></p>
+      <div class="general-data-actions button-group" data-size="action"><button type="button" class="button" id="feedback-cancel" data-close="feedback-dialog">Pular</button><button type="submit" class="button primary">Salvar feedback</button></div>
+    </form>
+  </dialog>
+  <dialog id="five-dialog" aria-labelledby="five-title">
+    <div class="dialog-header"><h2 id="five-title">Registrar tempo de 5 km</h2><button type="button" class="icon-button" data-close="five-dialog" aria-label="Fechar"><i data-icon="close"></i></button></div>
+    <form class="dialog-body" id="five-form" novalidate>
+      <div class="general-data-fields"><div class="form-field"><span id="five-date-label">Data</span><button type="button" class="selection-field" id="five-date" aria-haspopup="dialog" aria-controls="date-dialog" aria-labelledby="five-date-label five-date"></button></div><div class="form-field"><span id="five-time-label">Tempo (mm:ss)</span><button type="button" class="number-ticker" id="five-time" aria-haspopup="dialog" aria-controls="ticker-dialog" aria-labelledby="five-time-label five-time"></button></div><section class="section-card"><div class="section-card-heading"><h3>Registros anteriores</h3></div><div id="five-history"></div></section></div>
+      <p class="form-error" id="five-error" role="alert" hidden></p>
+      <div class="general-data-actions button-group" data-size="action"><button type="button" class="button" id="five-cancel" data-close="five-dialog">Cancelar</button><button type="submit" class="button primary">Salvar tempo</button></div>
+    </form>
+  </dialog>
   <dialog id="profile-dialog" aria-labelledby="profile-title">
     <div class="dialog-header"><h2 id="profile-title">Perfil</h2><button type="button" class="icon-button" data-close="profile-dialog" aria-label="Fechar perfil"><i data-icon="close"></i></button></div>
     <form id="profile-form" class="dialog-body" novalidate>
@@ -6307,7 +6334,7 @@ const KoreSessionMetrics = (() => {
 })();
 
     // Drafts, confirmed history and the recurring training cycle are independent.
-/* Native schema 13 exchange. AI proposals never carry user history or profile writes. */
+/* Native proposal exchange. AI proposals never carry user history or profile writes. */
 const KoreAITraining = (() => {
  const proposalFormat = 'treino-hibrido-proposal-native';
  const legacyProposalFormat = 'kore-training-proposal-native';
@@ -6354,7 +6381,7 @@ const KoreAITraining = (() => {
   return next;
  }
  function ageAt(birth,now){if(!birth)return null;const b=new Date(birth+'T12:00:00Z'),d=new Date(now);let age=d.getUTCFullYear()-b.getUTCFullYear();if(d.getUTCMonth()<b.getUTCMonth()||d.getUTCMonth()===b.getUTCMonth()&&d.getUTCDate()<b.getUTCDate())age--;return age;}
- function instructions(EL){return `Analise o backup do Treino Híbrido de schema 13. No JSON nativo os campos estão na raiz; no arquivo .treino, o manifesto contém o backup em data. Considere data, nas instruções abaixo, como esse objeto de backup. O .treino usa cabeçalho UTF-8 TREINO-HIBRIDO-BACKUP-1 seguido de uma quebra de linha, quatro bytes uint32 big-endian com o tamanho do manifesto JSON UTF-8 e, depois do manifesto, os anexos originais. data.sessions contém TODO o histórico salvo, com snapshots imutáveis, logs por série (load em kg, value em repetições ou segundos conforme unit, done indica realizado), notas, datas, timing, cardio (duração em segundos e distância em km), runMode e energy. data.drafts contém sessões em andamento e canceladas/arquivadas: não as trate como concluídas. data.cycle conserva a organização dos ciclos. data.profile contém weightKg, birthDate e dados opcionais; aiContext.ageYears (ou ageYears do contexto) é a idade na exportação. data.aiTraining.measurements contém somente medições realmente registradas. Dados ausentes são desconhecidos; não invente evolução, músculos, capacidades, mídia nem resultados. Pergunte por objetivo, dias disponíveis, equipamentos e limitações caso necessário para prescrever a próxima rotina. Diferencie valores realizados de prescrição e sugestões de carga. Não transforme sugestão em série realizada.
+ function instructions(EL){return `Analise o backup do Treino Híbrido de schema 14. No JSON nativo os campos estão na raiz; no arquivo .treino, o manifesto contém o backup em data. Considere data, nas instruções abaixo, como esse objeto de backup. O .treino usa cabeçalho UTF-8 TREINO-HIBRIDO-BACKUP-1 seguido de uma quebra de linha, quatro bytes uint32 big-endian com o tamanho do manifesto JSON UTF-8 e, depois do manifesto, os anexos originais. data.sessions contém TODO o histórico salvo, com snapshots imutáveis, logs por série (load em kg, value em repetições ou segundos conforme unit, done indica realizado), notas, datas, timing, cardio (duração em segundos e distância em km), runMode e energy. data.sessions[*].feedback contém apenas o relato da pessoa: effort inteiro de 1 a 10 (1 muito fácil, 10 máximo) ou null, pain lista de {area,intensity} (vazia quando respondeu sem dor), completed booleano (true foi até o fim, false parou antes), recordedAt timestamp Unix em milissegundos. Feedback null e esforço null significam desconhecido. Nunca invente respostas nem as deduza dos logs. data.fiveKm guarda todos os tempos de 5 km registrados, com date AAAA-MM-DD e timeSeconds inteiro em segundos. data.drafts contém sessões em andamento e canceladas/arquivadas: não as trate como concluídas. data.cycle conserva a organização dos ciclos. data.profile contém weightKg, birthDate e dados opcionais; aiContext.ageYears (ou ageYears do contexto) é a idade na exportação. data.aiTraining.measurements contém somente medições realmente registradas. Dados ausentes são desconhecidos; não invente evolução, músculos, capacidades, mídia nem resultados. Pergunte por objetivo, dias disponíveis, equipamentos e limitações caso necessário para prescrever a próxima rotina. Diferencie valores realizados de prescrição e sugestões de carga. Não transforme sugestão em série realizada.
 Retorne um arquivo JSON, sem Markdown, usando aiContext.responseTemplate (ou responseTemplate do contexto). Copie exatamente aiContext.sourceFingerprint (ou sourceFingerprint do contexto); use proposalId único (letras minúsculas, números e hífen). format=${proposalFormat}, version=1, summary obrigatório até 4000 caracteres. Nunca envie profile, sessions, drafts, cycle, mídia ou preferences na resposta. O aplicativo mantém esses dados. O arquivo .treino é o backup completo com mídia; este contexto JSON é a representação de dados para análise, sem os bytes dos anexos.
 newExercises: somente NOVAS identidades de força {id,name,primaryMuscle,secondaryMuscle}; id no padrão exercise-[a-z0-9-] até 74 caracteres; name até 200; principal obrigatório; secundário opcional, nulo ou diferente (se omitido, o app salva null); IDs musculares válidos: ${EL.muscles.map(m=>m.value).join(', ')}. Reutilize libraryId e nome dos existentes, incluindo aliases; não ressuscite tombstones. Novos exercícios ficam sem mídia.
 plan: lista não vazia de fichas a criar/atualizar {id,title,weekday,kind,exercises,groups}. IDs de objetos: começam por letra minúscula, até 80 caracteres, letras minúsculas/números/hífen. id existente atualiza essa ficha; novo cria. Fichas omitidas continuam disponíveis. title até 150; weekday segunda=1 até domingo=7; kind strength ou cardio (corrida), imutável para ficha existente. exercises: de 1 a 30, IDs únicos. groups: array, vazio se não houver; {id,exerciseIds} para biset/triset de 2 ou 3 exercícios contíguos; corrida aceita 2–30 e exige repeats inteiro 1–100. Os IDs do grupo seguem a mesma ordem da ficha; nas etapas agrupadas target.repeats deve ser 1 e as voltas ficam em group.repeats.
@@ -6424,14 +6451,16 @@ Não copie o backup inteiro como resposta, não exclua fichas, não renomeie exe
  return Object.freeze({empty,recordProfile,validateMeta,mergeMeta,ageAt,fingerprint,context,prepare,instructions,isProposalFormat});
 })();
 
+    const painAreas = ['joelho','lombar','quadril','ombro','cotovelo','punho','tornozelo','cervical'];
+    const painIntensities = ['leve','moderada','forte'];
     const TrainingData = (() => {
       const APP = 'treino-hibrido';
-      const SCHEMA = 13;
+      const SCHEMA = 14;
       const days = ['segunda', 'terca', 'quarta', 'quinta', 'sexta', 'sabado'];
       const weekdays = ['Segunda-feira', 'Terça-feira', 'Quarta-feira', 'Quinta-feira', 'Sexta-feira', 'Sábado', 'Domingo'];
       const shortDays = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'];
       const clone = value => JSON.parse(JSON.stringify(value));
-      const empty = () => ({ app: APP, schema: SCHEMA, profile: null, profileUpdatedAt: 0, exerciseLibrary: {}, aiTraining: KoreAITraining.empty(), sessions: {}, drafts: {}, plan: null, planUpdatedAt: 0, cycle: { number: 1, completed: {}, updatedAt: 0 } });
+      const empty = () => ({ app: APP, schema: SCHEMA, fiveKm: [], profile: null, profileUpdatedAt: 0, exerciseLibrary: {}, aiTraining: KoreAITraining.empty(), sessions: {}, drafts: {}, plan: null, planUpdatedAt: 0, cycle: { number: 1, completed: {}, updatedAt: 0 } });
       const validDate = text => {
         if (typeof text !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(text)) return false;
         const d = new Date(text + 'T12:00:00Z');
@@ -6454,7 +6483,7 @@ Não copie o backup inteiro como resposta, não exclua fichas, não renomeie exe
         // snapshot avoids duplicating large images in the training history.
         const sessionWorkout = clone(workout);
         sessionWorkout.exercises.forEach(ex => delete ex.media);
-        return { key: key(date, workout.id) + '_' + uid(), date, dateMode: 'auto', archived: false, day: workout.id, cycleNumber, workout: sessionWorkout, logs, notes: '', cardio: null, timing: null, runMode:null, energy:null, done: false, updatedAt: Date.now() };
+        return { key: key(date, workout.id) + '_' + uid(), date, dateMode: 'auto', archived: false, day: workout.id, cycleNumber, workout: sessionWorkout, logs, notes: '', cardio: null, timing: null, runMode:null, energy:null, feedback:null, done: false, updatedAt: Date.now() };
       }
       function hasExerciseData(log) {
         return !!log && (log.sets ? log.sets.some(s => s.load !== null || s.value !== null || s.done) : log.done || log.rounds?.some(Boolean));
@@ -6609,6 +6638,19 @@ Não copie o backup inteiro como resposta, não exclua fichas, não renomeie exe
           }
           return { id: w.id, weekday, day: weekdays[weekday - 1], shortDay: shortDays[weekday - 1], title: w.title, short: w.short, subtitle: '', kind: w.kind, exercises, groups };
         };
+        const cleanFeedback = value => {
+          if (value == null) return null;
+          if (!obj(value) || typeof value.completed !== 'boolean' || !stamp(value.recordedAt) ||
+              !(value.effort === null || Number.isInteger(value.effort) && value.effort >= 1 && value.effort <= 10) ||
+              !Array.isArray(value.pain) || value.pain.length > painAreas.length) bad();
+          const seen = new Set();
+          const pain = value.pain.map(item => {
+            if (!obj(item) || !painAreas.includes(item.area) || seen.has(item.area) || !painIntensities.includes(item.intensity)) bad();
+            seen.add(item.area);
+            return {area:item.area, intensity:item.intensity};
+          });
+          return {effort:value.effort, pain, completed:value.completed, recordedAt:value.recordedAt};
+        };
         const cleanSession = (id, s, legacy = false) => {
           if (!obj(s) || !validDate(s.date) || !safeId(s.day) || !safeKey(id) || s.key !== id || (legacy && id !== key(s.date, s.day))) bad();
           if (!stamp(s.updatedAt) || typeof s.done !== 'boolean' || !str(s.notes, 2000) || !obj(s.logs)) bad();
@@ -6652,10 +6694,17 @@ Não copie o backup inteiro como resposta, não exclua fichas, não renomeie exe
           if(runMode!==null&&(!['road','treadmill'].includes(runMode)||w.kind!=='cardio'))bad();
           const energy=KoreSessionMetrics.cleanEnergy(s.energy,bad);
           if (!legacy && (!Number.isSafeInteger(s.cycleNumber) || s.cycleNumber < 1)) bad();
-          return { key: id, date: s.date, dateMode: s.dateMode === 'manual' ? 'manual' : 'auto', archived: s.archived === true, day: s.day, cycleNumber: legacy ? 1 : s.cycleNumber, workout: w, logs, notes: s.notes, cardio, timing, runMode, energy, done: s.done, updatedAt: s.updatedAt };
+          return { key: id, date: s.date, dateMode: s.dateMode === 'manual' ? 'manual' : 'auto', archived: s.archived === true, day: s.day, cycleNumber: legacy ? 1 : s.cycleNumber, workout: w, logs, notes: s.notes, cardio, timing, runMode, energy, feedback:cleanFeedback(s.feedback), done: s.done, updatedAt: s.updatedAt };
         };
         if (!obj(raw) || raw.app !== APP || !Number.isInteger(raw.schema) || raw.schema < 1 || raw.schema > SCHEMA || !obj(raw.sessions) || Object.keys(raw.sessions).length > 10000) bad();
         const result = empty();
+        if (raw.fiveKm != null) {
+          if (!Array.isArray(raw.fiveKm)) bad();
+          result.fiveKm = raw.fiveKm.map(entry => {
+            if (!obj(entry) || !validDate(entry.date) || !Number.isSafeInteger(entry.timeSeconds) || entry.timeSeconds < 1) bad();
+            return {date:entry.date, timeSeconds:entry.timeSeconds};
+          });
+        }
         result.exerciseLibrary=KoreExerciseLibrary.validate(raw.exerciseLibrary,bad);
         result.aiTraining=KoreAITraining.validateMeta(raw.aiTraining,bad,cleanWorkout);
         if (raw.profile != null) {
@@ -6699,6 +6748,15 @@ Não copie o backup inteiro como resposta, não exclua fichas, não renomeie exe
       function merge(current, incoming) {
         const result = clone(current); let added = 0, updated = 0, kept = 0;
         result.schema = SCHEMA;
+        // Preserve repeated identical marks while making repeated imports idempotent.
+        const counts = new Map();
+        const markKey = mark => mark.date + '/' + mark.timeSeconds;
+        for (const mark of result.fiveKm) counts.set(markKey(mark), (counts.get(markKey(mark)) || 0) + 1);
+        for (const mark of incoming.fiveKm) {
+          const key = markKey(mark), remaining = counts.get(key) || 0;
+          if (remaining) counts.set(key, remaining - 1);
+          else result.fiveKm.push(clone(mark));
+        }
         result.exerciseLibrary=KoreExerciseLibrary.merge(current.exerciseLibrary,incoming.exerciseLibrary);
         result.aiTraining=KoreAITraining.mergeMeta(current.aiTraining,incoming.aiTraining);
         for (const field of ['sessions', 'drafts']) for (const [id, s] of Object.entries(incoming[field])) {
@@ -7736,7 +7794,7 @@ if(KorePersistence.preview&&!KoreStorage.getItem(STORAGE_KEY)){
       function renderPostWorkout() {
         const session=store.sessions[viewingRecord],summary=TrainingSummary.build(session);if(!summary)return;
         const strength=summary.kind==='strength',date=`${D.weekdays[(new Date(summary.date+'T12:00:00').getDay()+6)%7]} · ${displayDate(summary.date,true)}`,map=KoreMuscleSummary.render(session,store.profile);
-        $('post-workout').innerHTML=`<div class="post-toolbar"><button type="button" class="icon-button back-button" data-post-back aria-label="${esc('Voltar para '+navigationTitle(postWorkoutTarget()))}">${icon('chevron').replace('class="icon"','class="icon arrow-left"')}</button><button type="button" class="icon-button danger" data-delete-record="${esc(session.key)}" aria-label="Excluir registro do treino" aria-haspopup="dialog" aria-controls="confirm-dialog">${icon('trash')}</button></div>
+        $('post-workout').innerHTML=`<div class="post-toolbar"><button type="button" class="icon-button back-button" data-post-back aria-label="${esc('Voltar para '+navigationTitle(postWorkoutTarget()))}">${icon('chevron').replace('class="icon"','class="icon arrow-left"')}</button>${KoreWorkoutMenu.render({icon})}</div>
           <div class="post-stage">${map||`<div class="workout-activity-visual" aria-hidden="true">${icon(strength?'dumbbell':session.runMode==='treadmill'?'treadmill':'route')}</div>`}</div>
           <section class="post-panel" data-post-panel data-expanded="false" aria-label="Resumo do treino">
           <button type="button" class="execution-series-toggle post-panel-toggle" data-post-toggle aria-expanded="false" aria-controls="post-complementary" aria-label="Expandir detalhes do treino"><span class="execution-panel-handle" aria-hidden="true"></span></button>
@@ -7772,7 +7830,17 @@ if(KorePersistence.preview&&!KoreStorage.getItem(STORAGE_KEY)){
       $('post-workout').addEventListener('click',e=>{
         const button = e.target.closest('button'); if (!button) return;
         if (button.hasAttribute('data-post-back')) returnFromPostWorkout();
-        else if (button.dataset.deleteRecord) requestDeleteRecord(button.dataset.deleteRecord);
+        if (!button.hasAttribute('data-execution-options-toggle')) return;
+        const recordKey = viewingRecord, session = store.sessions[recordKey];
+        if (!session) return;
+        KoreWorkoutMenu.open(button,[
+          {value:'feedback',label:session.feedback ? 'Editar feedback' : 'Enviar feedback',icon:'edit'},
+          {value:'delete',label:'Excluir registro',icon:'trash',destructive:true}
+        ],action => {
+          if (appView !== 'postworkout' || viewingRecord !== recordKey) return;
+          if (action === 'feedback') openFeedback(recordKey);
+          else if (action === 'delete') requestDeleteRecord(recordKey);
+        },{icon});
       });
 
       function focusNavigation(exercises, index) {
@@ -10115,6 +10183,152 @@ if(KorePersistence.preview&&!KoreStorage.getItem(STORAGE_KEY)){
         $('profile-open').setAttribute('aria-label',profile.name ? `Editar perfil de ${profile.name}` : 'Configurar perfil');
         $('profile-open').title=store.profile ? 'Editar perfil' : 'Configurar perfil';
       }
+      const painAnswers = [{value:'no',label:'Não'},{value:'yes',label:'Sim'}];
+      const completionAnswers = [{value:'yes',label:'Sim'},{value:'no',label:'Parei antes'}];
+      let painRowNumber = 0;
+      function paintPicker(id, value, label, animate = false) {
+        const button = $(id), changed = button.value !== String(value ?? '');
+        setSelectionField(id, value ?? '', label || 'Selecionar');
+        button.classList.toggle('is-placeholder', !label);
+        if (animate && changed) KoreMotion.enter(button,{offset:0});
+      }
+      function bindFeedbackChoice(id, title, options, value, afterChoice) {
+        const button = $(id);
+        paintPicker(id,value,options().find(option => option.value === value)?.label);
+        button.onclick = () => {
+          const choices = options();
+          openSelection(title,choices,button.value,next => {
+            paintPicker(id,next,choices.find(option => option.value === next).label,true);
+            clearFieldError(button,'feedback-error');
+            afterChoice?.();
+          },button);
+        };
+      }
+      function addPainRow(item = {}) {
+        const row = document.createElement('div'), prefix = 'pain-row-' + (++painRowNumber);
+        const areaId = prefix+'-area', intensityId = prefix+'-intensity';
+        row.className = 'pain-row form-grid';
+        row.innerHTML = `<div class="form-field"><span id="${areaId}-label">Área</span><button type="button" class="selection-field" data-pain-area id="${areaId}" aria-labelledby="${areaId}-label ${areaId}" aria-haspopup="dialog" aria-controls="selection-dialog"></button></div>
+          <div class="form-field"><span id="${intensityId}-label">Intensidade</span><div class="general-data-field-control"><button type="button" class="selection-field" data-pain-intensity id="${intensityId}" aria-labelledby="${intensityId}-label ${intensityId}" aria-haspopup="dialog" aria-controls="selection-dialog"></button><button type="button" class="icon-button danger" data-remove-area aria-label="Remover área">${icon('trash')}</button></div></div>`;
+        $('pain-rows').append(row);
+        const choices = ids => ids.map(value => ({value,label:capitalize(value)}));
+        bindFeedbackChoice(areaId,'Área',() => {
+          const used = [...$('pain-rows').querySelectorAll('[data-pain-area]')].filter(b => b.id !== areaId).map(b => b.value);
+          return choices(painAreas.filter(id => !used.includes(id)));
+        },item.area);
+        bindFeedbackChoice(intensityId,'Intensidade',() => choices(painIntensities),item.intensity);
+        row.querySelector('[data-remove-area]').onclick = () => {
+          row.remove(); syncPainRows(); $('pain-add').focus();
+        };
+        syncPainRows();
+        return row;
+      }
+      function syncPainRows() {
+        const rows = $('pain-rows').children;
+        for (const row of rows) row.querySelector('[data-remove-area]').hidden = rows.length === 1;
+        $('pain-add').disabled = rows.length >= painAreas.length;
+      }
+      function syncPainFields() {
+        const show = $('feedback-pain').value === 'yes';
+        $('pain-fields').hidden = !show;
+        if (show && !$('pain-rows').children.length) addPainRow();
+        if (!show) $('pain-rows').querySelectorAll('[aria-invalid]').forEach(b => clearFieldError(b,'feedback-error'));
+      }
+      $('pain-add').onclick = () => {
+        const row = addPainRow();
+        KoreMotion.enter(row);
+        row.querySelector('[data-pain-area]').focus();
+      };
+      function paintEffort(value, animate = false) {
+        paintPicker('feedback-effort',value,value == null ? 'Sem resposta' : String(value),animate);
+        $('effort-clear').hidden = value == null;
+      }
+      $('feedback-effort').onclick = () => {
+        const button = $('feedback-effort');
+        openTicker('Esforço do treino','1 · Muito fácil / 10 · Máximo',[
+          {label:'Esforço',values:numericRange(1,10),value:Number(button.value)||1}
+        ],([value]) => { paintEffort(value,true); },button);
+      };
+      $('effort-clear').onclick = () => { paintEffort(null,true); $('feedback-effort').focus(); };
+      function openFeedback(key, afterFinish = false) {
+        const session = store.sessions[key];
+        if (!session) return;
+        const form = $('feedback-form'), answer = session.feedback;
+        resetFormErrors(form,'feedback-error');
+        form.dataset.key = key;
+        $('feedback-context').textContent = session.workout.title + ' · ' + displayDate(session.date,true);
+        paintEffort(answer?.effort);
+        bindFeedbackChoice('feedback-pain','Sentiu alguma dor?',() => painAnswers,
+          answer ? (answer.pain.length ? 'yes' : 'no') : '',syncPainFields);
+        bindFeedbackChoice('feedback-completed','Foi até o fim?',() => completionAnswers,
+          answer ? (answer.completed ? 'yes' : 'no') : '');
+        $('pain-rows').replaceChildren();
+        answer?.pain.forEach(addPainRow);
+        syncPainFields();
+        $('feedback-cancel').textContent = afterFinish ? 'Pular' : 'Cancelar';
+        openDialog('feedback-dialog');
+      }
+      $('feedback-form').onsubmit = e => {
+        e.preventDefault();
+        const session = store.sessions[e.currentTarget.dataset.key];
+        if (!session) { $('feedback-dialog').close(); return; }
+        if (!$('feedback-pain').value) return reportError('feedback-error','Informe se sentiu alguma dor.',$('feedback-pain'));
+        const pain = [];
+        if ($('feedback-pain').value === 'yes') for (const row of $('pain-rows').children) {
+          const area = row.querySelector('[data-pain-area]'), intensity = row.querySelector('[data-pain-intensity]');
+          if (!area.value) return reportError('feedback-error','Selecione a área da dor.',area);
+          if (!intensity.value) return reportError('feedback-error','Selecione a intensidade da dor.',intensity);
+          pain.push({area:area.value,intensity:intensity.value});
+        }
+        if (!$('feedback-completed').value) return reportError('feedback-error','Informe se foi até o fim.',$('feedback-completed'));
+        session.feedback = {effort:Number($('feedback-effort').value) || null, pain,
+          completed:$('feedback-completed').value === 'yes', recordedAt:Date.now()};
+        session.updatedAt = Math.max(session.updatedAt+1, session.feedback.recordedAt);
+        const saved = writeStore();
+        $('feedback-dialog').close();
+        renderPostWorkout();
+        $('post-workout').querySelector('[data-execution-options-toggle]')?.focus({preventScroll:true});
+        if (saved) toast('Feedback salvo.');
+      };
+      const formatFiveTime = seconds => String(Math.floor(seconds/60)).padStart(2,'0') + ':' + String(seconds%60).padStart(2,'0');
+      $('five-open').onclick = () => {
+        resetFormErrors($('five-form'),'five-error');
+        const today = localDate();
+        paintPicker('five-date',today,displayDate(today,true));
+        paintPicker('five-time',null,null);
+        const marks = [...store.fiveKm].reverse().sort((a,b) => b.date.localeCompare(a.date));
+        $('five-history').innerHTML = marks.length ? marks.map(mark =>
+          `<div class="settings-row"><span>${displayDate(mark.date,true)}</span><strong>${formatFiveTime(mark.timeSeconds)}</strong></div>`).join('') : '<p class="form-hint">Nenhum tempo registrado.</p>';
+        openDialog('five-dialog');
+      };
+      $('five-date').onclick = () => {
+        const button = $('five-date');
+        openDatePicker(button.value,'manual',button,date => {
+          paintPicker(button.id,date,displayDate(date,true),true);
+        },{title:'Data do registro'});
+      };
+      $('five-time').onclick = () => {
+        const button = $('five-time'), seconds = Number(button.value);
+        const digits = n => String(n).padStart(2,'0');
+        openTicker('Tempo de 5 km','Minutos e segundos',[
+          {label:'Minutos',values:numericRange(0,99),value:Math.floor(seconds/60),format:digits},
+          {label:'Segundos',values:numericRange(0,59),value:seconds%60,format:digits,loop:true}
+        ],([minutes,remainder]) => {
+          const time = minutes*60 + remainder;
+          if (!time) return 'Escolha um tempo maior que zero.';
+          paintPicker(button.id,time,formatFiveTime(time),true);
+          clearFieldError(button,'five-error');
+        },button);
+      };
+      $('five-form').onsubmit = e => {
+        e.preventDefault();
+        const timeSeconds = Number($('five-time').value);
+        if (!timeSeconds) return reportError('five-error','Selecione o tempo de 5 km.',$('five-time'));
+        store.fiveKm.push({date:$('five-date').value,timeSeconds});
+        const saved = writeStore();
+        $('five-dialog').close();
+        if (saved) toast('Tempo de 5 km registrado.');
+      };
       function renderProfileDraft() {
         if (!profileDraft) return;
         paintAvatar($('profile-preview'), profileDraft);
@@ -10370,12 +10584,13 @@ if(KorePersistence.preview&&!KoreStorage.getItem(STORAGE_KEY)){
         D.markCycleComplete(store, session, PLAN); const saved = writeStore();
         $('finish-dialog').close(); syncRestContext();
         openPostWorkout(session.key,'home',true);
+        openFeedback(session.key,true);
         toast(saved?'Treino concluído.':'Treino registrado nesta aba. Exporte um backup antes de fechar.',saved?'success':'error');
       });
       $('finish-dialog').addEventListener('close',()=>{if(!$('finish-dialog').open){
         const draft=store.drafts[finishTarget];if(draft&&!draft.archived&&finishWasRunning){KoreSessionMetrics.resume(draft);syncWorkoutCountdown(draft,true);draft.updatedAt=Math.max(Date.now(),draft.updatedAt+1);writeStore();}
         finishTarget=null;finishMetrics=null;finishDate=null;finishWasRunning=false;
-        if(appView==='postworkout')$('post-workout-title')?.focus({preventScroll:true});
+        if(appView==='postworkout'&&!$('feedback-dialog').open)$('post-workout-title')?.focus({preventScroll:true});
       }});
 
       let picker = null;
@@ -10492,7 +10707,7 @@ if(KorePersistence.preview&&!KoreStorage.getItem(STORAGE_KEY)){
       async function downloadBackup() {
         if (backupBusy) return;
         // A rejected store must never be represented by a successful empty backup.
-        if (loadBlocked && !PLAN.length && !store.profile && !Object.keys(store.sessions).length && !Object.keys(store.drafts).length) {
+        if (loadBlocked && !PLAN.length && !store.profile && !store.fiveKm.length && !Object.keys(store.sessions).length && !Object.keys(store.drafts).length) {
           reportError('import-error','Não foi possível gerar o backup porque os registros salvos ainda não foram carregados.'); return;
         }
         backupBusyUI(true, 'Preparando backup com os anexos…'); $('import-error').hidden = true;
@@ -10524,6 +10739,7 @@ if(KorePersistence.preview&&!KoreStorage.getItem(STORAGE_KEY)){
           const kept = JSON.stringify(result.data.profile) !== JSON.stringify(data.profile);
           row('profile', 'Perfil', data.profile.name + (kept ? ' · O perfil deste navegador é mais recente e será mantido.' : ''));
         }
+        if (data.fiveKm.length) row('run','Tempos de 5 km',String(data.fiveKm.length)+' registro(s)');
         const records = Object.keys(data.sessions).length;
         if (records) {
           const changes = [result.added ? `${result.added} ${result.added === 1 ? 'novo' : 'novos'}` : '', result.updated ? `${result.updated} ${result.updated === 1 ? 'atualização' : 'atualizações'}` : '', result.kept ? `${result.kept} já ${result.kept === 1 ? 'presente ou mais antigo' : 'presentes ou mais antigos'}` : ''].filter(Boolean).join(' · ');
@@ -11001,7 +11217,7 @@ Entregue um arquivo JSON compatível com o Treino Híbrido para eu importar como
           if (isPageOpen('manager-dialog')) renderManager();
         } catch { }
       });
-      window.addEventListener('beforeunload', e => { if ((!storageOkay && (Object.keys(store.sessions).length || Object.values(store.drafts).filter(s => !s.archived).length || store.plan)) || $('workout').querySelector('[aria-invalid="true"]')) { e.preventDefault(); e.returnValue = ''; } });
+      window.addEventListener('beforeunload', e => { if ((!storageOkay && (store.fiveKm.length || Object.keys(store.sessions).length || Object.values(store.drafts).filter(s => !s.archived).length || store.plan)) || $('workout').querySelector('[aria-invalid="true"]')) { e.preventDefault(); e.returnValue = ''; } });
       restoreActiveWorkout(); installDialogCancelMotion();
       applyTheme(); renderProfile(); renderNav(); renderWorkout(); soundUI(); timerUI(); storageNotice(); setInterval(timerUI, 200);
       initializeNavigation();
