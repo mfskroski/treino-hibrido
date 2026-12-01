@@ -4719,11 +4719,13 @@ body.rest-minimized .post-panel {
 
 /* Component and responsive rules still own layout, color, and numeric readouts. */
 @layer typography {
+  :where(body, body *) { font-weight: 400 !important; }
+
   :where(h1,h2,h3,h4,h5,h6,.profile-card-name,.home-profile-name,
     .calendar-month-toggle,.session-workout-name,.active-workout-title,
     .managed-workout-main strong,.workout-row strong,.history-session > strong,
     #finish-summary,.set-section-heading > strong,.execution-series-title) {
-    font: 700 var(--type-section)/1.3 var(--font-ui) !important;
+    font: 400 var(--type-section)/1.3 var(--font-ui) !important;
     letter-spacing: -.02em !important;
     text-transform: none !important;
   }
@@ -4736,7 +4738,7 @@ body.rest-minimized .post-panel {
   :where(.overview-copy > strong,.overview-group-heading h4,.library-item-copy > strong,
     .editor-exercise-head h3,.sort-item-name,.active-workout-exercise,.interval-sequence strong,
     .local-recovery-option strong,.muscle-option-label,.group-choice) {
-    font: 600 var(--type-item)/1.35 var(--font-ui) !important;
+    font: 400 var(--type-item)/1.35 var(--font-ui) !important;
     letter-spacing: normal !important;
     text-transform: none !important;
   }
@@ -4747,7 +4749,7 @@ body.rest-minimized .post-panel {
     .stat-strip dt,.post-stats-grid dt,.evo-stat dt,.evo-exercise-controls > span,
     .stage-field label,.editor-section-label > span,.superset-label,.set-label,.sets thead th,
     .evo-data thead th,.nav-label,.evo-tooltip-label,.execution-series-title > .numeric) {
-    font: 600 var(--type-label)/1.35 var(--font-ui) !important;
+    font: 400 var(--type-label)/1.35 var(--font-ui) !important;
     letter-spacing: normal !important;
     text-transform: none !important;
   }
@@ -4770,25 +4772,25 @@ body.rest-minimized .post-panel {
 
   :where(.form-field > span,.form-field > label,.numeric-field > span,#finish-notes-details > summary,
     .library-search-field,.evo-data > summary) {
-    font: 600 var(--type-label)/1.35 var(--font-ui) !important;
+    font: 400 var(--type-label)/1.35 var(--font-ui) !important;
     letter-spacing: normal !important;
     text-transform: none !important;
   }
 
   :where(.button,.settings-link,.settings-item-label,.selection-field,.selection-option,.number-ticker,
     .evo-kinds button,.speed-mode button,.media-upload,.form-field > :is(input,select,textarea)) {
-    font: 600 var(--type-item)/1.35 var(--font-ui) !important;
+    font: 400 var(--type-item)/1.35 var(--font-ui) !important;
     letter-spacing: normal !important;
     text-transform: none !important;
   }
 
   :where(.form-field > :is(input,select,textarea)) { font-weight: 400 !important; }
   :where(.button.compact,.calendar-today,.evo-text-button,.evo-data-date) {
-    font: 600 var(--type-label)/1.35 var(--font-ui) !important;
+    font: 400 var(--type-label)/1.35 var(--font-ui) !important;
   }
 
   :where(.week-nav .day-number,.calendar-day) {
-    font: 600 var(--type-item)/1.2 var(--font-ui) !important;
+    font: 400 var(--type-item)/1.2 var(--font-ui) !important;
     font-variant-numeric: tabular-nums !important;
     letter-spacing: normal !important;
   }
@@ -4807,6 +4809,7 @@ body.rest-minimized .post-panel {
 }
 </style>
 <style>
+.suggested-load-note { margin: 4px 0 0; font: 400 .8125rem/1.4 var(--font-ui); overflow-wrap: anywhere; }
 #pain-fields:not([hidden]),#pain-rows {display:grid;gap:16px}
 #pain-add {width:100%;justify-self:stretch;justify-content:center;text-align:center}
 .pain-row {align-items:end}
@@ -7465,11 +7468,19 @@ if(KorePersistence.preview&&!KoreStorage.getItem(STORAGE_KEY)){
         const preview = typeof media === 'object' ? media.preview : '', isVideo=media?.type?.startsWith('video/');
         return `<div class="exercise-media" data-inline-media="${esc(ex.id)}"><div class="media-square"><span class="media-placeholder" aria-hidden="true">${icon('image')}</span><img data-media-image ${preview ? `src="${esc(preview)}"` : 'hidden'} alt="Execução de ${esc(ex.name || 'exercício')}">${isVideo ? `<video data-media-video muted loop playsinline preload="metadata" poster="${esc(preview)}" aria-label="Execução de ${esc(ex.name || 'exercício')}" hidden></video><button type="button" class="button media-play-fallback" data-media-play hidden>Reproduzir vídeo</button>` : ''}<p data-media-status role="status" hidden></p>${editor ? `<button type="button" class="icon-button danger secondary" data-remove-media aria-label="Excluir mídia de ${esc(ex.name || 'exercício')}">${icon('trash')}</button>` : ''}</div></div>`;
       }
+      function executionMeta(ex) {
+        return ex.target?.loadKg == null ? ex.meta : ex.meta.filter(item => !item.startsWith('Sugestão:'));
+      }
+      function suggestedLoadNote(ex) {
+        if (ex.target?.loadKg == null) return '';
+        const value = ex.target.loadKg.toLocaleString('pt-BR', { maximumFractionDigits: 20 });
+        return `<p class="suggested-load-note">Carga sugerida · ${value} ${esc(ex.loadLabel || 'kg')}</p>`;
+      }
       function renderStrength(ex, index, session, focused = false) {
         const log = session.logs[ex.id];
         const loadHeader = 'kg total';
         return `<article class="exercise ${focused ? 'focus-exercise' : ''}" data-exercise="${esc(ex.id)}" aria-label="${esc(ex.name)}">
-      ${focused ? `${mediaFrame(ex)}<div class="set-section-heading"><strong>Séries</strong></div>` : `<div class="exercise-header"><div class="exercise-heading-copy"><h3 tabindex="-1">${esc(ex.name)}</h3><p class="target">${ex.meta.map(koreMeta).join(' · ')}</p></div></div>${mediaFrame(ex)}`}
+      ${focused ? `${mediaFrame(ex)}<div class="set-section-heading"><strong>Séries</strong></div>` : `<div class="exercise-header"><div class="exercise-heading-copy"><h3 tabindex="-1">${esc(ex.name)}</h3><p class="target">${executionMeta(ex).map(koreMeta).join(' · ')}</p>${suggestedLoadNote(ex)}</div></div>${mediaFrame(ex)}`}
       <table class="sets" aria-label="Séries de ${esc(ex.name)}"><thead><tr><th scope="col">Série</th><th scope="col" title="kg total">${loadHeader}</th><th scope="col">${ex.unit === 's' ? 'Seg.' : 'Reps'}</th><th scope="col"><span class="sr-only">${ex.unit === 's' ? 'Temporizador' : 'Feita'}</span></th></tr></thead>
       <tbody>${log.sets.map((set, i) => `<tr class="set-row ${set.done ? 'completed' : ''}"><td>${i + 1}</td>
         <td><button type="button" class="set-input" data-field="load" data-index="${i}" data-ex="${ex.id}" data-value="${set.load ?? ''}" aria-haspopup="dialog" aria-controls="numeric-dialog" aria-label="${esc(ex.name)}, série ${i + 1}, kg total: ${esc(number(set.load))}">${esc(number(set.load))}</button></td>
@@ -7845,7 +7856,8 @@ if(KorePersistence.preview&&!KoreStorage.getItem(STORAGE_KEY)){
 
       function focusNavigation(exercises, index) {
         const ex = exercises[index], previous = exercises[index-1], next = exercises[index+1];
-        return `<nav class="exercise-navigation" aria-label="Navegar pelos exercícios"><button type="button" class="icon-button" data-focus-exercise="${previous?.id || ''}" aria-label="Exercício anterior" ${previous ? '' : 'disabled'}>${icon('chevron').replace('class="icon"','class="icon arrow-left"')}</button><div class="current-exercise-copy"><h2 id="workout-title" tabindex="-1" aria-describedby="exercise-target">${esc(ex.name)}</h2><div class="current-exercise-meta"><p class="target" id="exercise-target"><span class="execution-series-summary" data-execution-series-summary></span>${ex.meta.length>1?' · '+ex.meta.slice(1).map(koreMeta).join(' · '):''}</p>${supersetNotice(currentWorkout(),ex.id)}</div></div><button type="button" class="icon-button" data-focus-exercise="${next?.id || ''}" aria-label="Próximo exercício" ${next ? '' : 'disabled'}>${icon('chevron').replace('class="icon"','class="icon arrow-right"')}</button></nav>`;
+        const targets = executionMeta(ex).slice(1);
+        return `<nav class="exercise-navigation" aria-label="Navegar pelos exercícios"><button type="button" class="icon-button" data-focus-exercise="${previous?.id || ''}" aria-label="Exercício anterior" ${previous ? '' : 'disabled'}>${icon('chevron').replace('class="icon"','class="icon arrow-left"')}</button><div class="current-exercise-copy"><h2 id="workout-title" tabindex="-1" aria-describedby="exercise-target">${esc(ex.name)}</h2><div class="current-exercise-meta"><p class="target" id="exercise-target"><span class="execution-series-summary" data-execution-series-summary></span>${targets.length?' · '+targets.map(koreMeta).join(' · '):''}</p>${supersetNotice(currentWorkout(),ex.id)}</div>${suggestedLoadNote(ex)}</div><button type="button" class="icon-button" data-focus-exercise="${next?.id || ''}" aria-label="Próximo exercício" ${next ? '' : 'disabled'}>${icon('chevron').replace('class="icon"','class="icon arrow-right"')}</button></nav>`;
       }
       function focusedSessionControls(workout, session, exercises, index) {
         const ex = exercises[index];
@@ -9103,7 +9115,7 @@ if(KorePersistence.preview&&!KoreStorage.getItem(STORAGE_KEY)){
         if (!numericPicker) return;
         const distance = numericPicker.kind === 'distance', meters = numericPicker.unit === 'm';
         $('numeric-units').hidden = !distance; $('numeric-adjustments').hidden = distance;
-        $('numeric-label').textContent = distance ? `Distância (${meters ? 'm' : 'km'})` : 'Carga (kg total)';
+        $('numeric-label').textContent = distance ? `Distância (${meters ? 'm' : 'km'})` : `Carga (${numericPicker.loadLabel})`;
         $('numeric-input').inputMode = distance && meters ? 'numeric' : 'decimal';
         $('numeric-units').querySelectorAll('[data-distance-unit]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.distanceUnit === numericPicker.unit)));
         const parsed = D.parseNumber($('numeric-input').value);
@@ -9126,9 +9138,9 @@ if(KorePersistence.preview&&!KoreStorage.getItem(STORAGE_KEY)){
         }
         return parsed;
       }
-      function openNumericPicker({ kind, title, subtitle, value, apply, trigger }) {
+      function openNumericPicker({ kind, title, subtitle, value, apply, trigger, loadLabel = 'kg total' }) {
         const unit = kind === 'distance' ? (preferences.distanceUnit === 'm' ? 'm' : 'km') : 'kg';
-        numericPicker = { kind, unit, apply, trigger };
+        numericPicker = { kind, unit, apply, trigger, loadLabel };
         $('numeric-title').textContent = title; $('numeric-exercise').textContent = subtitle;
         $('numeric-input').value = numericText(value == null ? null : unit === 'm' ? Math.round(value * 1000) : value);
         clearFieldError($('numeric-input'),'numeric-error');
@@ -9497,8 +9509,8 @@ if(KorePersistence.preview&&!KoreStorage.getItem(STORAGE_KEY)){
         const origin=editorReturn?.view&&editorReturn.view!=='editor'?editorReturn:{...homeReturnRoute(),view:'workouts'};
         returnToRoute(origin);
       }
-      function pickerField(label, field, value) {
-        return `<div class="form-field"><span>${esc(label)}</span><button type="button" class="number-ticker" data-config-number="${field}" aria-label="${esc(label + ': ' + value)}" aria-haspopup="dialog" aria-controls="ticker-dialog"><span>${esc(value)}</span>${icon('chevron')}</button></div>`;
+      function pickerField(label, field, value, dialog = 'ticker-dialog') {
+        return `<div class="form-field"><span>${esc(label)}</span><button type="button" class="number-ticker" data-config-number="${field}" aria-label="${esc(label + ': ' + value)}" aria-haspopup="dialog" aria-controls="${dialog}"><span>${esc(value)}</span>${icon('chevron')}</button></div>`;
       }
       function dragHandle(name) {
         return `<button type="button" class="drag-handle" data-drag-handle aria-label="Reordenar ${esc(name || 'exercício')}" aria-keyshortcuts="ArrowUp ArrowDown" aria-haspopup="dialog" aria-controls="selection-dialog">${icon('grip')}</button>`;
@@ -9525,7 +9537,8 @@ if(KorePersistence.preview&&!KoreStorage.getItem(STORAGE_KEY)){
           return `<section class="editor-exercise" data-editor-ex="${ex.id}" ${grouped ? '' : `data-sort-id="${ex.id}"`}>
             <div class="editor-exercise-head"><h3>${strength ? 'Exercício' : 'Etapa'} ${i + 1}</h3>${grouped ? '' : dragHandle(ex.name)}</div>
             ${strength ? `<div class="editor-exercise-choice"><div class="form-field"><span>Exercício</span><button type="button" class="selection-field" data-choose-library-exercise aria-label="Selecionar exercício: ${esc(ex.name||'nenhum')}" aria-haspopup="dialog" aria-controls="exercise-library-picker"><span data-kore-name>${esc(ex.name||'Selecionar exercício')}</span>${icon('chevron')}</button></div>${catalog?`<button type="button" class="icon-button" data-edit-library-exercise aria-label="Editar cadastro de ${esc(ex.name)}" aria-haspopup="dialog" aria-controls="exercise-details-dialog">${icon('edit')}</button>`:''}</div>${catalog?`<p class="editor-exercise-muscles">${esc(libraryMuscles(catalog))}</p>`:''}` : `<label class="form-field">Nome da etapa<input data-edit="name" value="${esc(ex.name)}" maxlength="200" required autocomplete="off"></label>`}
-            ${strength ? `<div class="speed-mode" role="group" aria-label="Modo do exercício"><button type="button" data-exercise-unit="reps" aria-pressed="${ex.unit === 'reps'}">Repetições</button><button type="button" data-exercise-unit="s" aria-pressed="${ex.unit === 's'}">Tempo</button></div>${pickerField('Séries', 'sets', ex.sets)}<div class="form-grid">${pickerField(ex.unit === 's' ? 'Tempo mínimo' : 'Reps mínimas', 'min', t.min == null ? '—' : ex.unit === 's' ? C.durationText(t.min) : t.min)}${pickerField(ex.unit === 's' ? 'Tempo máximo' : 'Reps máximas', 'max', t.max == null ? '—' : ex.unit === 's' ? C.durationText(t.max) : t.max)}</div>`
+            ${strength ? `<div class="speed-mode" role="group" aria-label="Modo do exercício"><button type="button" data-exercise-unit="reps" aria-pressed="${ex.unit === 'reps'}">Repetições</button><button type="button" data-exercise-unit="s" aria-pressed="${ex.unit === 's'}">Tempo</button></div>${pickerField('Séries', 'sets', ex.sets)}<div class="form-grid">${pickerField(ex.unit === 's' ? 'Tempo mínimo' : 'Reps mínimas', 'min', t.min == null ? '—' : ex.unit === 's' ? C.durationText(t.min) : t.min)}${pickerField(ex.unit === 's' ? 'Tempo máximo' : 'Reps máximas', 'max', t.max == null ? '—' : ex.unit === 's' ? C.durationText(t.max) : t.max)}</div>
+              ${pickerField('Carga sugerida (' + (ex.loadLabel || 'kg') + ')', 'loadKg', t.loadKg == null ? 'Opcional' : numericText(t.loadKg), 'numeric-dialog')}`
               : `${grouped ? '' : pickerField('Repetições da etapa', 'repeats', t.repeats)}<div class="form-grid">${pickerField('Tempo mínimo', 'duration', C.durationText(t.durationSeconds))}${pickerField('Tempo máximo', 'duration-max', C.durationText(t.durationMaxSeconds))}</div><div class="speed-mode" role="group" aria-label="Tipo de intensidade da etapa"><button type="button" data-speed-mode="speed" aria-pressed="${t.mode === 'speed'}">Velocidade</button><button type="button" data-speed-mode="pace" aria-pressed="${t.mode === 'pace'}">Pace</button><button type="button" data-speed-mode="rest" aria-pressed="${t.mode === 'rest'}">Descanso</button></div>${t.mode === 'rest' ? '' : pickerField(t.mode === 'pace' ? 'Pace (min/km)' : 'Velocidade (km/h)', t.mode === 'pace' ? 'pace' : 'speed', t.mode === 'pace' ? C.paceText(t.speedKmh) : C.valueText(t.speedKmh))}`}
             <button class="button compact danger secondary editor-remove" type="button" data-remove-ex>${icon('trash')}Excluir ${strength ? 'exercício' : 'etapa'}</button></section>`;
         }
@@ -9549,6 +9562,22 @@ if(KorePersistence.preview&&!KoreStorage.getItem(STORAGE_KEY)){
       }
       function configNumber(ex, field, trigger) {
         const t = ex.target, strength = editorDraft.kind === 'strength';
+        if (field === 'loadKg' && strength) {
+          openNumericPicker({
+            kind: 'load', title: 'Carga sugerida', subtitle: ex.name, value: t.loadKg,
+            loadLabel: ex.loadLabel || 'kg', trigger,
+            apply(value) {
+              if (!editorDraft?.exercises.includes(ex)) return 'A ficha foi alterada. Abra o exercício novamente.';
+              if (value == null) delete t.loadKg;
+              else t.loadKg = value;
+              C.syncMeta(ex, 'strength');
+              const display = value == null ? 'Opcional' : numericText(value);
+              trigger.querySelector('span').textContent = display;
+              trigger.setAttribute('aria-label', `Carga sugerida (${ex.loadLabel || 'kg'}): ${display}`);
+            }
+          });
+          return;
+        }
         const timedStrength = strength && ex.unit === 's' && ['min', 'max'].includes(field);
         const isTime = timedStrength || ['duration', 'duration-max', 'pace'].includes(field);
         const titles = { sets: 'Séries', min: timedStrength ? 'Tempo mínimo' : 'Reps mínimas', max: timedStrength ? 'Tempo máximo' : 'Reps máximas', repeats: 'Repetições da etapa', duration: 'Tempo mínimo', 'duration-max': 'Tempo máximo', speed: 'Velocidade', pace: 'Pace' };
@@ -9618,7 +9647,7 @@ if(KorePersistence.preview&&!KoreStorage.getItem(STORAGE_KEY)){
         if (button.hasAttribute('data-exercise-unit') && editorDraft.kind === 'strength') {
           const unit = button.dataset.exerciseUnit;
           if (unit === ex.unit) return;
-          ex.unit = unit; ex.target = unit === 's' ? { min: 30, max: 30 } : { min: 8, max: 12 };
+          ex.unit = unit; Object.assign(ex.target, unit === 's' ? { min: 30, max: 30 } : { min: 8, max: 12 });
           C.syncMeta(ex, 'strength'); renderEditor(ex.id, `[data-exercise-unit="${unit}"]`);
         }
         if (button.hasAttribute('data-config-number')) configNumber(ex, button.dataset.configNumber, button);
